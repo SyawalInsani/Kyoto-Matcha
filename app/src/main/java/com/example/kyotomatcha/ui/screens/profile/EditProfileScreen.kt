@@ -36,16 +36,33 @@ import com.example.kyotomatcha.ui.theme.PrimaryDarkGreen
 import com.example.kyotomatcha.ui.theme.TextMuted
 import com.example.kyotomatcha.ui.theme.White
 
+fun saveSelectedImageToInternalStorage(context: Context, uri: android.net.Uri): String? {
+    return runCatching {
+        val inputStream = context.contentResolver.openInputStream(uri) ?: return null
+        val file = java.io.File(context.filesDir, "profile_photo.jpg")
+        val outputStream = java.io.FileOutputStream(file)
+        inputStream.copyTo(outputStream)
+        inputStream.close()
+        outputStream.close()
+        file.absolutePath
+    }.getOrNull()
+}
+
 @Composable
 fun rememberBitmapFromUri(context: Context, uriString: String?): ImageBitmap? {
-    if (uriString == null || (!uriString.startsWith("content://") && !uriString.startsWith("file://"))) return null
+    if (uriString.isNullOrEmpty()) return null
     return remember(uriString) {
         runCatching {
-            val uri = android.net.Uri.parse(uriString)
-            val inputStream = context.contentResolver.openInputStream(uri)
-            val bitmap = android.graphics.BitmapFactory.decodeStream(inputStream)
-            inputStream?.close()
-            bitmap?.asImageBitmap()
+            if (uriString.startsWith("/") || uriString.startsWith("file://")) {
+                val filePath = uriString.removePrefix("file://")
+                android.graphics.BitmapFactory.decodeFile(filePath)?.asImageBitmap()
+            } else {
+                val uri = android.net.Uri.parse(uriString)
+                val inputStream = context.contentResolver.openInputStream(uri)
+                val bitmap = android.graphics.BitmapFactory.decodeStream(inputStream)
+                inputStream?.close()
+                bitmap?.asImageBitmap()
+            }
         }.getOrNull()
     }
 }
@@ -104,6 +121,7 @@ fun EditProfileScreen(
     val currentPhone by viewModel.phone.collectAsState()
     val currentRole by viewModel.role.collectAsState()
     val profileImageUri by viewModel.profileImageUri.collectAsState()
+    LaunchedEffect(Unit) { viewModel.refresh() }
 
     var nameInput by remember { mutableStateOf(currentName) }
     var emailInput by remember { mutableStateOf(currentEmail) }
@@ -115,7 +133,10 @@ fun EditProfileScreen(
     val imagePickerLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.GetContent()
     ) { uri ->
-        uri?.let { viewModel.updateProfileImage(it.toString()) }
+        uri?.let {
+            val savedPath = saveSelectedImageToInternalStorage(context, it) ?: it.toString()
+            viewModel.updateProfileImage(savedPath)
+        }
     }
 
     Scaffold(
@@ -135,8 +156,8 @@ fun EditProfileScreen(
                             viewModel.updateProfile(nameInput, emailInput, phoneInput)
                             onNavigateBack()
                         },
-                    shape = RoundedCornerShape(24.dp),
-                    color = MatchaGreen,
+                    shape = RoundedCornerShape(26.dp),
+                    color = PrimaryDarkGreen,
                     shadowElevation = 6.dp
                 ) {
                     Box(
@@ -204,7 +225,7 @@ fun EditProfileScreen(
                     text = "Ubah foto",
                     fontSize = 13.sp,
                     fontWeight = FontWeight.Bold,
-                    color = MatchaGreen,
+                    color = PrimaryDarkGreen,
                     modifier = Modifier.clickable { showPhotoOptionDialog = true }
                 )
             }
@@ -212,7 +233,7 @@ fun EditProfileScreen(
             Spacer(modifier = Modifier.height(24.dp))
 
             // Form Fields
-            Text(text = "Nama lengkap", fontSize = 13.sp, fontWeight = FontWeight.Medium, color = PrimaryDarkGreen)
+            Text(text = "Nama lengkap", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = PrimaryDarkGreen)
             Spacer(modifier = Modifier.height(6.dp))
             OutlinedTextField(
                 value = nameInput,
@@ -220,7 +241,7 @@ fun EditProfileScreen(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(12.dp),
                 colors = OutlinedTextFieldDefaults.colors(
-                    focusedBorderColor = MatchaGreen,
+                    focusedBorderColor = PrimaryDarkGreen,
                     unfocusedBorderColor = Color(0xFFE2DDD0)
                 ),
                 singleLine = true
@@ -228,7 +249,7 @@ fun EditProfileScreen(
 
             Spacer(modifier = Modifier.height(16.dp))
 
-            Text(text = "Email", fontSize = 13.sp, fontWeight = FontWeight.Medium, color = PrimaryDarkGreen)
+            Text(text = "Email", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = PrimaryDarkGreen)
             Spacer(modifier = Modifier.height(6.dp))
             OutlinedTextField(
                 value = emailInput,
@@ -236,7 +257,7 @@ fun EditProfileScreen(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(12.dp),
                 colors = OutlinedTextFieldDefaults.colors(
-                    focusedBorderColor = MatchaGreen,
+                    focusedBorderColor = PrimaryDarkGreen,
                     unfocusedBorderColor = Color(0xFFE2DDD0)
                 ),
                 singleLine = true
@@ -244,7 +265,7 @@ fun EditProfileScreen(
 
             Spacer(modifier = Modifier.height(16.dp))
 
-            Text(text = "Nomor telepon", fontSize = 13.sp, fontWeight = FontWeight.Medium, color = PrimaryDarkGreen)
+            Text(text = "Nomor telepon", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = PrimaryDarkGreen)
             Spacer(modifier = Modifier.height(6.dp))
             OutlinedTextField(
                 value = phoneInput,
@@ -252,7 +273,7 @@ fun EditProfileScreen(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(12.dp),
                 colors = OutlinedTextFieldDefaults.colors(
-                    focusedBorderColor = MatchaGreen,
+                    focusedBorderColor = PrimaryDarkGreen,
                     unfocusedBorderColor = Color(0xFFE2DDD0)
                 ),
                 singleLine = true
@@ -263,9 +284,9 @@ fun EditProfileScreen(
             // Read-only card
             Surface(
                 modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(16.dp),
+                shape = RoundedCornerShape(20.dp),
                 color = White,
-                shadowElevation = 1.dp
+                shadowElevation = 2.dp
             ) {
                 Column(
                     modifier = Modifier.padding(16.dp)

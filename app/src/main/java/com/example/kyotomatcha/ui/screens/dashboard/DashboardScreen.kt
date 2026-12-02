@@ -25,24 +25,24 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.kyotomatcha.data.local.SessionManager
 import com.example.kyotomatcha.ui.components.BottomNavItem
-import com.example.kyotomatcha.util.DateUtil
 import com.example.kyotomatcha.ui.components.OmochaLogo
+import com.example.kyotomatcha.ui.screens.profile.UserAvatarView
 import com.example.kyotomatcha.ui.theme.BackgroundCream
 import com.example.kyotomatcha.ui.theme.CardBackground
 import com.example.kyotomatcha.ui.theme.MatchaGreen
 import com.example.kyotomatcha.ui.theme.PrimaryDarkGreen
-import com.example.kyotomatcha.ui.components.OmochaLogo
 import com.example.kyotomatcha.ui.theme.TextMuted
 import com.example.kyotomatcha.ui.theme.White
 import com.example.kyotomatcha.util.CurrencyUtil
-import com.example.kyotomatcha.ui.screens.profile.UserAvatarView
-import androidx.compose.runtime.LaunchedEffect
+import com.example.kyotomatcha.util.DateUtil
 
 @Composable
 fun DashboardScreen(
@@ -56,6 +56,8 @@ fun DashboardScreen(
     onExpenseClick: () -> Unit,
     viewModel: DashboardViewModel = viewModel()
 ) {
+    val context = LocalContext.current
+
     val userName by viewModel.userName.collectAsState()
     val userRole by viewModel.userRole.collectAsState()
     val profileImageUri by viewModel.profileImageUri.collectAsState()
@@ -72,7 +74,6 @@ fun DashboardScreen(
 
     Scaffold(
         bottomBar = {
-            // Bottom Navigation Bar matching reference image
             Surface(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -133,7 +134,8 @@ fun DashboardScreen(
 
                 Surface(
                     shape = CircleShape,
-                    color = CardBackground,
+                    color = White,
+                    shadowElevation = 2.dp,
                     modifier = Modifier
                         .size(38.dp)
                         .clickable { onNotificationClick() }
@@ -151,36 +153,37 @@ fun DashboardScreen(
 
             Spacer(modifier = Modifier.height(16.dp))
 
-            // Greeting & User Profile Card
+            // Greeting & User Profile Hero Banner Card (Dominant Kyoto Matcha Green)
             Surface(
                 modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(16.dp),
-                color = CardBackground
+                shape = RoundedCornerShape(22.dp),
+                color = PrimaryDarkGreen,
+                shadowElevation = 6.dp
             ) {
                 Row(
-                    modifier = Modifier.padding(16.dp),
+                    modifier = Modifier.padding(18.dp),
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
                             text = "${DateUtil.greeting()}, $userName",
-                            fontSize = 16.sp,
+                            fontSize = 17.sp,
                             fontWeight = FontWeight.Bold,
-                            color = PrimaryDarkGreen
+                            color = White
                         )
-                        Spacer(modifier = Modifier.height(2.dp))
+                        Spacer(modifier = Modifier.height(3.dp))
                         Text(
                             text = "$userRole • $currentDate",
                             fontSize = 12.sp,
-                            color = TextMuted
+                            color = White.copy(alpha = 0.85f)
                         )
                     }
 
                     // Avatar User Profile
                     UserAvatarView(
                         profileImageUri = profileImageUri,
-                        size = 46.dp,
+                        size = 48.dp,
                         onClick = onProfileClick
                     )
                 }
@@ -196,9 +199,9 @@ fun DashboardScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .clickable { viewModel.setDropdownExpanded(!isExpanded) },
-                    shape = RoundedCornerShape(12.dp),
+                    shape = RoundedCornerShape(16.dp),
                     color = White,
-                    border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFFE2DDD0))
+                    shadowElevation = 2.dp
                 ) {
                     Row(
                         modifier = Modifier
@@ -246,7 +249,7 @@ fun DashboardScreen(
 
             Spacer(modifier = Modifier.height(16.dp))
 
-            // Metrics Grid (2x2)
+            // Metrics Grid (2x2) with ample vertical height (130dp) so no text is cut off
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(12.dp)
@@ -255,19 +258,20 @@ fun DashboardScreen(
                 Surface(
                     modifier = Modifier
                         .weight(1f)
-                        .height(110.dp),
-                    shape = RoundedCornerShape(16.dp),
-                    color = White
+                        .height(130.dp),
+                    shape = RoundedCornerShape(20.dp),
+                    color = White,
+                    shadowElevation = 3.dp
                 ) {
                     Column(
                         modifier = Modifier.padding(14.dp),
                         verticalArrangement = Arrangement.SpaceBetween
                     ) {
-                        Text(text = "Penjualan hari ini", fontSize = 12.sp, color = TextMuted)
+                        Text(text = "Penjualan hari ini", fontSize = 12.sp, fontWeight = FontWeight.Medium, color = TextMuted)
                         Column {
                             Text(text = sales?.let { CurrencyUtil.formatRupiah(it.total) } ?: "-", fontSize = 16.sp, fontWeight = FontWeight.Bold, color = PrimaryDarkGreen)
                             Spacer(modifier = Modifier.height(2.dp))
-                            Text(text = if (dash == null) "Memuat..." else sales?.let { "${it.orders} pesanan lunas / ${it.cups} gelas" } ?: "Khusus pemilik dan kasir", fontSize = 10.sp, color = TextMuted)
+                            Text(text = if (dash == null) "Memuat..." else sales?.let { "${it.orders} pesanan lunas / ${it.cups} gelas" } ?: "Khusus pemilik dan kasir", fontSize = 10.sp, color = TextMuted, lineHeight = 13.sp)
                         }
                     }
                 }
@@ -276,19 +280,20 @@ fun DashboardScreen(
                 Surface(
                     modifier = Modifier
                         .weight(1f)
-                        .height(110.dp),
-                    shape = RoundedCornerShape(16.dp),
-                    color = White
+                        .height(130.dp),
+                    shape = RoundedCornerShape(20.dp),
+                    color = White,
+                    shadowElevation = 3.dp
                 ) {
                     Column(
                         modifier = Modifier.padding(14.dp),
                         verticalArrangement = Arrangement.SpaceBetween
                     ) {
-                        Text(text = "Pesanan menunggu bayar", fontSize = 12.sp, color = TextMuted)
+                        Text(text = "Pesanan menunggu bayar", fontSize = 12.sp, fontWeight = FontWeight.Medium, color = TextMuted, lineHeight = 15.sp)
                         Column {
                             Text(text = sales?.waiting_payment?.toString() ?: "-", fontSize = 18.sp, fontWeight = FontWeight.Bold, color = PrimaryDarkGreen)
                             Spacer(modifier = Modifier.height(2.dp))
-                            Text(text = "Belum tercatat dalam penjualan", fontSize = 10.sp, color = TextMuted)
+                            Text(text = "Belum tercatat dalam penjualan", fontSize = 10.sp, color = TextMuted, lineHeight = 13.sp)
                         }
                     }
                 }
@@ -304,19 +309,20 @@ fun DashboardScreen(
                 Surface(
                     modifier = Modifier
                         .weight(1f)
-                        .height(110.dp),
-                    shape = RoundedCornerShape(16.dp),
-                    color = White
+                        .height(130.dp),
+                    shape = RoundedCornerShape(20.dp),
+                    color = White,
+                    shadowElevation = 3.dp
                 ) {
                     Column(
                         modifier = Modifier.padding(14.dp),
                         verticalArrangement = Arrangement.SpaceBetween
                     ) {
-                        Text(text = "Karyawan hadir", fontSize = 12.sp, color = TextMuted)
+                        Text(text = "Karyawan hadir", fontSize = 12.sp, fontWeight = FontWeight.Medium, color = TextMuted)
                         Column {
                             Text(text = attendance?.let { "${it.present} / ${it.expected}" } ?: "-", fontSize = 18.sp, fontWeight = FontWeight.Bold, color = PrimaryDarkGreen)
                             Spacer(modifier = Modifier.height(2.dp))
-                            Text(text = attendance?.let { "${it.on_time} tepat waktu - ${it.late} terlambat" } ?: "", fontSize = 10.sp, color = TextMuted)
+                            Text(text = attendance?.let { "${it.on_time} tepat waktu - ${it.late} terlambat" } ?: "", fontSize = 10.sp, color = TextMuted, lineHeight = 13.sp)
                         }
                     }
                 }
@@ -325,19 +331,20 @@ fun DashboardScreen(
                 Surface(
                     modifier = Modifier
                         .weight(1f)
-                        .height(110.dp),
-                    shape = RoundedCornerShape(16.dp),
-                    color = White
+                        .height(130.dp),
+                    shape = RoundedCornerShape(20.dp),
+                    color = White,
+                    shadowElevation = 3.dp
                 ) {
                     Column(
                         modifier = Modifier.padding(14.dp),
                         verticalArrangement = Arrangement.SpaceBetween
                     ) {
-                        Text(text = "Bahan hampir habis", fontSize = 12.sp, color = TextMuted)
+                        Text(text = "Bahan hampir habis", fontSize = 12.sp, fontWeight = FontWeight.Medium, color = TextMuted)
                         Column {
                             Text(text = stockAlerts?.needs_restock?.toString() ?: "-", fontSize = 18.sp, fontWeight = FontWeight.Bold, color = Color(0xFFC53030))
                             Spacer(modifier = Modifier.height(2.dp))
-                            Text(text = stockAlerts?.let { if (it.needs_restock == 0) "Semua stok aman" else "${it.low} menipis • ${it.empty} habis" } ?: "", fontSize = 10.sp, color = TextMuted)
+                            Text(text = stockAlerts?.let { if (it.needs_restock == 0) "Semua stok aman" else "${it.low} menipis • ${it.empty} habis" } ?: "", fontSize = 10.sp, color = TextMuted, lineHeight = 13.sp)
                         }
                     }
                 }
@@ -357,8 +364,9 @@ fun DashboardScreen(
 
             Surface(
                 modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(16.dp),
-                color = White
+                shape = RoundedCornerShape(20.dp),
+                color = White,
+                shadowElevation = 3.dp
             ) {
                 Row(
                     modifier = Modifier
@@ -380,8 +388,9 @@ fun DashboardScreen(
             // Ringkasan Absensi Section
             Surface(
                 modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(16.dp),
-                color = White
+                shape = RoundedCornerShape(20.dp),
+                color = White,
+                shadowElevation = 3.dp
             ) {
                 Column(
                     modifier = Modifier.padding(16.dp)
@@ -400,7 +409,7 @@ fun DashboardScreen(
                             text = "${attendance?.percentage ?: 0}%",
                             fontSize = 14.sp,
                             fontWeight = FontWeight.Bold,
-                            color = MatchaGreen
+                            color = PrimaryDarkGreen
                         )
                     }
 
@@ -416,11 +425,11 @@ fun DashboardScreen(
                         Box(modifier = Modifier
                             .weight(((attendance?.percentage ?: 0) / 100f).coerceIn(0.001f, 0.999f))
                             .fillMaxHeight()
-                            .background(MatchaGreen))
+                            .background(PrimaryDarkGreen))
                         Box(modifier = Modifier
                             .weight((1f - (attendance?.percentage ?: 0) / 100f).coerceIn(0.001f, 0.999f))
                             .fillMaxHeight()
-                            .background(Color(0xFFE2DDD0)))
+                            .background(Color(0xFFC2D2B5)))
                     }
 
                     Spacer(modifier = Modifier.height(12.dp))
@@ -429,9 +438,9 @@ fun DashboardScreen(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween
                     ) {
-                        Text(text = "${attendance?.on_time ?: 0} Tepat waktu", fontSize = 11.sp, color = MatchaGreen)
-                        Text(text = "${attendance?.late ?: 0} Terlambat", fontSize = 11.sp, color = Color(0xFFD97706))
-                        Text(text = "${attendance?.absent ?: 0} Tidak hadir", fontSize = 11.sp, color = TextMuted)
+                        Text(text = "${attendance?.on_time ?: 0} Tepat waktu", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = PrimaryDarkGreen)
+                        Text(text = "${attendance?.late ?: 0} Terlambat", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = Color(0xFFD97706))
+                        Text(text = "${attendance?.absent ?: 0} Tidak hadir", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = TextMuted)
                     }
                 }
             }
@@ -450,15 +459,16 @@ fun QuickActionButton(label: String, icon: ImageVector, modifier: Modifier = Mod
     ) {
         Surface(
             shape = CircleShape,
-            color = CardBackground,
-            modifier = Modifier.size(42.dp)
+            color = PrimaryDarkGreen,
+            modifier = Modifier.size(44.dp),
+            shadowElevation = 2.dp
         ) {
             Box(contentAlignment = Alignment.Center) {
                 Icon(
                     imageVector = icon,
                     contentDescription = label,
                     modifier = Modifier.size(20.dp),
-                    tint = PrimaryDarkGreen
+                    tint = White
                 )
             }
         }
@@ -466,6 +476,7 @@ fun QuickActionButton(label: String, icon: ImageVector, modifier: Modifier = Mod
         Text(
             text = label,
             fontSize = 9.sp,
+            fontWeight = FontWeight.Bold,
             color = PrimaryDarkGreen,
             maxLines = 2,
             textAlign = TextAlign.Center,

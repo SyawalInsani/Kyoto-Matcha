@@ -6,7 +6,9 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.DateRange
+import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Inventory2
 import androidx.compose.material.icons.filled.Person
@@ -16,14 +18,12 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import androidx.compose.ui.platform.LocalContext
 import com.example.kyotomatcha.data.local.SessionManager
-import com.example.kyotomatcha.util.DateUtil
-import com.example.kyotomatcha.util.CurrencyUtil
 import com.example.kyotomatcha.ui.components.BottomNavItem
 import com.example.kyotomatcha.ui.theme.BackgroundCream
 import com.example.kyotomatcha.ui.theme.CardBackground
@@ -31,6 +31,8 @@ import com.example.kyotomatcha.ui.theme.MatchaGreen
 import com.example.kyotomatcha.ui.theme.PrimaryDarkGreen
 import com.example.kyotomatcha.ui.theme.TextMuted
 import com.example.kyotomatcha.ui.theme.White
+import com.example.kyotomatcha.util.CurrencyUtil
+import com.example.kyotomatcha.util.DateUtil
 
 @Composable
 fun OrderSummaryScreen(
@@ -68,8 +70,8 @@ fun OrderSummaryScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(16.dp),
-                    shape = RoundedCornerShape(24.dp),
-                    color = MatchaGreen,
+                    shape = RoundedCornerShape(26.dp),
+                    color = PrimaryDarkGreen,
                     shadowElevation = 6.dp
                 ) {
                     Box(
@@ -132,19 +134,19 @@ fun OrderSummaryScreen(
             ) {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+                    horizontalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
-                    Text(
-                        text = "←",
-                        fontSize = 22.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = PrimaryDarkGreen,
-                        modifier = Modifier.clickable { onNavigateBack() }
-                    )
+                    IconButton(onClick = onNavigateBack) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = "Kembali",
+                            tint = PrimaryDarkGreen
+                        )
+                    }
                     Column {
                         Text(
                             text = "Ringkasan Pesanan",
-                            fontSize = 16.sp,
+                            fontSize = 17.sp,
                             fontWeight = FontWeight.Bold,
                             color = PrimaryDarkGreen
                         )
@@ -155,35 +157,42 @@ fun OrderSummaryScreen(
                         )
                     }
                 }
-
-                Text(text = "🛍️", fontSize = 18.sp)
             }
 
             Spacer(modifier = Modifier.height(16.dp))
 
             // Metadata card (Sumber, Tanggal, Kasir)
-            Row(
+            Surface(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
+                shape = RoundedCornerShape(20.dp),
+                color = White,
+                shadowElevation = 2.dp
             ) {
-                Column {
-                    Text(text = currentDate, fontSize = 13.sp, fontWeight = FontWeight.Bold, color = PrimaryDarkGreen)
-                    Spacer(modifier = Modifier.height(2.dp))
-                    Text(text = "$userName • Kyoto-Matcha", fontSize = 12.sp, color = TextMuted)
-                }
-
-                Surface(
-                    shape = RoundedCornerShape(12.dp),
-                    color = Color(0xFFFEF3C7)
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(16.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Text(
-                        text = selectedSource,
-                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
-                        fontSize = 12.sp,
-                        fontWeight = FontWeight.Medium,
-                        color = Color(0xFFD97706)
-                    )
+                    Column {
+                        Text(text = currentDate, fontSize = 13.sp, fontWeight = FontWeight.Bold, color = PrimaryDarkGreen)
+                        Spacer(modifier = Modifier.height(2.dp))
+                        Text(text = "$userName • Kyoto-Matcha", fontSize = 12.sp, color = TextMuted)
+                    }
+
+                    Surface(
+                        shape = RoundedCornerShape(12.dp),
+                        color = Color(0xFFFEF3C7)
+                    ) {
+                        Text(
+                            text = selectedSource,
+                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = Color(0xFFD97706)
+                        )
+                    }
                 }
             }
 
@@ -197,7 +206,6 @@ fun OrderSummaryScreen(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 modifier = Modifier.fillMaxWidth()
             ) {
-                // Offline: bayar nanti lewat QRIS atau sudah dibayar tunai. Online: server langsung "Diproses".
                 val isOfflineSource = selectedSource.equals("Offline", ignoreCase = true)
                 (if (isOfflineSource) listOf("Menunggu bayar", "Dibayar tunai") else listOf("Diproses")).forEach { statusOpt ->
                     val isSelected = !isOfflineSource || selectedOrderStatus == statusOpt
@@ -205,12 +213,13 @@ fun OrderSummaryScreen(
                         shape = RoundedCornerShape(16.dp),
                         color = if (isSelected) PrimaryDarkGreen else White,
                         border = if (isSelected) null else androidx.compose.foundation.BorderStroke(1.dp, Color(0xFFE2DDD0)),
+                        shadowElevation = if (isSelected) 3.dp else 1.dp,
                         modifier = Modifier.clickable(enabled = isOfflineSource) { viewModel.setSelectedOrderStatus(statusOpt) }
                     ) {
                         Text(
                             text = statusOpt,
                             fontSize = 12.sp,
-                            fontWeight = FontWeight.Medium,
+                            fontWeight = FontWeight.Bold,
                             color = if (isSelected) White else PrimaryDarkGreen,
                             modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp)
                         )
@@ -239,9 +248,9 @@ fun OrderSummaryScreen(
             // Subtotal & Total Card
             Surface(
                 modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(16.dp),
+                shape = RoundedCornerShape(20.dp),
                 color = White,
-                shadowElevation = 1.dp
+                shadowElevation = 2.dp
             ) {
                 Column(
                     modifier = Modifier.padding(16.dp)
@@ -251,10 +260,10 @@ fun OrderSummaryScreen(
                         horizontalArrangement = Arrangement.SpaceBetween
                     ) {
                         Text(text = "Subtotal", fontSize = 13.sp, color = TextMuted)
-                        Text(text = CurrencyUtil.formatRupiah(subtotal), fontSize = 13.sp, fontWeight = FontWeight.Medium, color = PrimaryDarkGreen)
+                        Text(text = CurrencyUtil.formatRupiah(subtotal), fontSize = 13.sp, fontWeight = FontWeight.Bold, color = PrimaryDarkGreen)
                     }
                     Spacer(modifier = Modifier.height(8.dp))
-                    HorizontalDivider(color = Color(0xFFF0EFEA))
+                    HorizontalDivider(color = Color(0xFFE2DDD0))
                     Spacer(modifier = Modifier.height(8.dp))
                     Row(
                         modifier = Modifier.fillMaxWidth(),
@@ -282,9 +291,9 @@ fun CartItemCard(
 
     Surface(
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(16.dp),
+        shape = RoundedCornerShape(20.dp),
         color = White,
-        shadowElevation = 1.dp
+        shadowElevation = 2.dp
     ) {
         Column(
             modifier = Modifier.padding(16.dp)
@@ -331,7 +340,14 @@ fun CartItemCard(
                     }
                 }
 
-                Text(text = "🗑️", fontSize = 16.sp, modifier = Modifier.clickable { onDecrement() })
+                IconButton(onClick = onDecrement) {
+                    Icon(
+                        imageVector = Icons.Filled.Delete,
+                        contentDescription = "Hapus",
+                        tint = Color(0xFFC53030),
+                        modifier = Modifier.size(20.dp)
+                    )
+                }
             }
 
             Spacer(modifier = Modifier.height(14.dp))
@@ -347,13 +363,13 @@ fun CartItemCard(
                     color = CardBackground
                 ) {
                     Row(
-                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(16.dp)
                     ) {
-                        Text(text = "−", fontSize = 16.sp, fontWeight = FontWeight.Bold, modifier = Modifier.clickable { onDecrement() })
+                        Text(text = "−", fontSize = 16.sp, fontWeight = FontWeight.Bold, color = PrimaryDarkGreen, modifier = Modifier.clickable { onDecrement() })
                         Text(text = "${cartItem.quantity}", fontSize = 14.sp, fontWeight = FontWeight.Bold, color = PrimaryDarkGreen)
-                        Text(text = "+", fontSize = 16.sp, fontWeight = FontWeight.Bold, modifier = Modifier.clickable { onIncrement() })
+                        Text(text = "+", fontSize = 16.sp, fontWeight = FontWeight.Bold, color = PrimaryDarkGreen, modifier = Modifier.clickable { onIncrement() })
                     }
                 }
             }

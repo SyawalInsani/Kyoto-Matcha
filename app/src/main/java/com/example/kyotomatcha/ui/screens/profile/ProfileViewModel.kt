@@ -33,6 +33,13 @@ class ProfileViewModel(application: Application) : AndroidViewModel(application)
     private val _profileImageUri = MutableStateFlow(sessionManager.getProfileImageUri())
     val profileImageUri: StateFlow<String?> = _profileImageUri.asStateFlow()
 
+    fun refresh() {
+        _name.value = sessionManager.getUserName().ifEmpty { "Salsa" }
+        _email.value = sessionManager.getUserEmail().ifEmpty { "salsa@kyotomatcha.id" }
+        _role.value = sessionManager.getUserRole().ifEmpty { "Kasir" }
+        _profileImageUri.value = sessionManager.getProfileImageUri()
+    }
+
     fun updateProfileImage(uri: String?) {
         _profileImageUri.value = uri
         sessionManager.setProfileImageUri(uri)

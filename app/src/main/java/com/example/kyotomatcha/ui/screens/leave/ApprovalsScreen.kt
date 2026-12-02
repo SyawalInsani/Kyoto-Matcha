@@ -29,7 +29,6 @@ fun ApprovalsScreen(
     val loading by viewModel.isLoading.collectAsState()
     val message by viewModel.message.collectAsState()
 
-    // Izin yang sedang ditolak (menunggu alasan dari pemilik).
     var rejectingId by remember { mutableStateOf<Int?>(null) }
     var rejectReason by remember { mutableStateOf("") }
 
@@ -89,13 +88,13 @@ fun ApprovalsScreen(
                             shape = RoundedCornerShape(16.dp),
                             border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFFC53030)),
                             colors = ButtonDefaults.outlinedButtonColors(contentColor = Color(0xFFC53030))
-                        ) { Text("Tolak") }
+                        ) { Text("Tolak", fontWeight = FontWeight.Bold) }
                         Button(
                             onClick = { viewModel.decideLeave(leave.id, true) },
                             modifier = Modifier.weight(1f),
                             shape = RoundedCornerShape(16.dp),
-                            colors = ButtonDefaults.buttonColors(containerColor = MatchaGreen)
-                        ) { Text("Setujui", color = White) }
+                            colors = ButtonDefaults.buttonColors(containerColor = PrimaryDarkGreen)
+                        ) { Text("Setujui", color = White, fontWeight = FontWeight.Bold) }
                     }
                 }
                 Spacer(Modifier.height(10.dp))
@@ -135,7 +134,7 @@ fun ApprovalsScreen(
                         rejectingId = null
                     },
                     colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFC53030))
-                ) { Text("Tolak Izin", color = White) }
+                ) { Text("Tolak Izin", color = White, fontWeight = FontWeight.Bold) }
             },
             dismissButton = { TextButton(onClick = { rejectingId = null }) { Text("Batal", color = PrimaryDarkGreen) } },
             containerColor = White
@@ -146,7 +145,7 @@ fun ApprovalsScreen(
 @Composable
 private fun PendingUserCard(user: UserDto, onApprove: (role: String) -> Unit, onReject: () -> Unit) {
     var role by remember { mutableStateOf("karyawan") }
-    Surface(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(16.dp), color = White, shadowElevation = 1.dp) {
+    Surface(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(20.dp), color = White, shadowElevation = 2.dp) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(user.name, fontSize = 15.sp, fontWeight = FontWeight.Bold, color = PrimaryDarkGreen)
             Text(user.email, fontSize = 12.sp, color = TextMuted)
@@ -165,13 +164,13 @@ private fun PendingUserCard(user: UserDto, onApprove: (role: String) -> Unit, on
                     shape = RoundedCornerShape(16.dp),
                     border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFFC53030)),
                     colors = ButtonDefaults.outlinedButtonColors(contentColor = Color(0xFFC53030))
-                ) { Text("Tolak") }
+                ) { Text("Tolak", fontWeight = FontWeight.Bold) }
                 Button(
                     onClick = { onApprove(role) },
                     modifier = Modifier.weight(1f),
                     shape = RoundedCornerShape(16.dp),
-                    colors = ButtonDefaults.buttonColors(containerColor = MatchaGreen)
-                ) { Text("Setujui", color = White) }
+                    colors = ButtonDefaults.buttonColors(containerColor = PrimaryDarkGreen)
+                ) { Text("Setujui", color = White, fontWeight = FontWeight.Bold) }
             }
         }
     }

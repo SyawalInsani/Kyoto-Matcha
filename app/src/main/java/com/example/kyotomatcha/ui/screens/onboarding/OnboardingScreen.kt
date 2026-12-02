@@ -18,6 +18,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -42,6 +44,16 @@ fun OnboardingScreen(
     val currentIndex by viewModel.currentIndex.collectAsState()
     val pagerState = rememberPagerState(pageCount = { pages.size })
 
+    // Gradasi vertikal memadukan hijau matcha pekat (Splash Screen) melalui hijau matcha alami ke krem elegant
+    val vibrantMatchaCreamGradient = Brush.verticalGradient(
+        colors = listOf(
+            PrimaryDarkGreen,
+            MatchaGreen,
+            BackgroundCream,
+            BackgroundCream
+        )
+    )
+
     LaunchedEffect(currentIndex) {
         if (pagerState.currentPage != currentIndex) {
             pagerState.animateScrollToPage(currentIndex)
@@ -55,7 +67,7 @@ fun OnboardingScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(BackgroundCream)
+            .background(vibrantMatchaCreamGradient)
             .statusBarsPadding()
             .navigationBarsPadding()
     ) {
@@ -75,33 +87,39 @@ fun OnboardingScreen(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    OmochaLogo(size = 28.dp)
+                    OmochaLogo(size = 32.dp)
                     Text(
                         text = "Kyoto-Matcha",
-                        fontSize = 16.sp,
+                        fontSize = 18.sp,
                         fontWeight = FontWeight.Bold,
-                        color = PrimaryDarkGreen
+                        color = White
                     )
                 }
 
                 val isLastPage = currentIndex == pages.size - 1
                 if (!isLastPage) {
-                    Text(
-                        text = "Lewati",
-                        fontSize = 14.sp,
-                        fontWeight = FontWeight.Medium,
-                        color = PrimaryDarkGreen,
+                    Surface(
+                        shape = RoundedCornerShape(12.dp),
+                        color = White.copy(alpha = 0.2f),
                         modifier = Modifier.clickable { 
                             viewModel.completeOnboarding()
                             onFinished() 
                         }
-                    )
+                    ) {
+                        Text(
+                            text = "Lewati",
+                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+                            fontSize = 13.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = White
+                        )
+                    }
                 } else {
                     Spacer(modifier = Modifier.width(40.dp))
                 }
             }
 
-            Spacer(modifier = Modifier.height(24.dp))
+            Spacer(modifier = Modifier.height(20.dp))
 
             HorizontalPager(
                 state = pagerState,
@@ -117,37 +135,48 @@ fun OnboardingScreen(
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(horizontal = 16.dp, vertical = 8.dp)
+                            .padding(horizontal = 16.dp, vertical = 4.dp)
                     ) {
-                        Text(
-                            text = page.step,
-                            fontSize = 12.sp,
-                            fontWeight = FontWeight.Medium,
-                            color = TextMuted
-                        )
+                        Surface(
+                            shape = RoundedCornerShape(8.dp),
+                            color = White.copy(alpha = 0.25f)
+                        ) {
+                            Text(
+                                text = page.step,
+                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
+                                fontSize = 11.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = White
+                            )
+                        }
                     }
+
+                    Spacer(modifier = Modifier.height(8.dp))
 
                     Surface(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .height(300.dp),
-                        shape = RoundedCornerShape(24.dp),
-                        color = CardBackground,
-                        shadowElevation = 2.dp
+                            .height(280.dp),
+                        shape = RoundedCornerShape(28.dp),
+                        color = White,
+                        shadowElevation = 4.dp
                     ) {
                         Box(
                             modifier = Modifier.fillMaxSize(),
                             contentAlignment = Alignment.Center
                         ) {
                             Image(
-                                painter = painterResource(id = R.drawable.kyoto_matcha),
+                                painter = painterResource(id = page.imageRes),
                                 contentDescription = page.title,
-                                modifier = Modifier.size(160.dp)
+                                modifier = Modifier
+                                    .fillMaxSize()
+                                    .padding(16.dp),
+                                contentScale = androidx.compose.ui.layout.ContentScale.Fit
                             )
                         }
                     }
 
-                    Spacer(modifier = Modifier.height(32.dp))
+                    Spacer(modifier = Modifier.height(24.dp))
 
                     Text(
                         text = page.title,
@@ -157,13 +186,14 @@ fun OnboardingScreen(
                         textAlign = TextAlign.Center
                     )
 
-                    Spacer(modifier = Modifier.height(12.dp))
+                    Spacer(modifier = Modifier.height(10.dp))
 
                     Text(
                         text = page.description,
                         fontSize = 14.sp,
                         color = TextMuted,
                         textAlign = TextAlign.Center,
+                        lineHeight = 20.sp,
                         modifier = Modifier.padding(horizontal = 16.dp)
                     )
                 }
@@ -180,18 +210,18 @@ fun OnboardingScreen(
                     Box(
                         modifier = Modifier
                             .size(
-                                width = if (isSelected) 24.dp else 8.dp,
+                                width = if (isSelected) 26.dp else 8.dp,
                                 height = 8.dp
                             )
                             .clip(RoundedCornerShape(4.dp))
                             .background(
-                                if (isSelected) MatchaGreen else TextMuted.copy(alpha = 0.3f)
+                                if (isSelected) PrimaryDarkGreen else TextMuted.copy(alpha = 0.35f)
                             )
                     )
                 }
             }
 
-            Spacer(modifier = Modifier.height(24.dp))
+            Spacer(modifier = Modifier.height(20.dp))
 
             val isLastPage = currentIndex == pages.size - 1
             Button(
@@ -202,12 +232,12 @@ fun OnboardingScreen(
                     .fillMaxWidth()
                     .height(52.dp),
                 shape = RoundedCornerShape(26.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = MatchaGreen)
+                colors = ButtonDefaults.buttonColors(containerColor = PrimaryDarkGreen)
             ) {
                 Text(
                     text = if (isLastPage) "Mulai" else "Lanjut",
                     fontSize = 16.sp,
-                    fontWeight = FontWeight.SemiBold,
+                    fontWeight = FontWeight.Bold,
                     color = White
                 )
             }

@@ -14,7 +14,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.kyotomatcha.ui.components.OmochaLogo
 import com.example.kyotomatcha.ui.theme.BackgroundCream
 import com.example.kyotomatcha.ui.theme.PrimaryDarkGreen
-import com.example.kyotomatcha.ui.theme.TextMuted
+import com.example.kyotomatcha.ui.theme.White
 import kotlinx.coroutines.flow.collectLatest
 
 @Composable
@@ -31,7 +31,7 @@ fun SplashScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(BackgroundCream),
+            .background(PrimaryDarkGreen),
         contentAlignment = Alignment.Center
     ) {
         Column(
@@ -39,15 +39,15 @@ fun SplashScreen(
             verticalArrangement = Arrangement.Center,
             modifier = Modifier.padding(24.dp)
         ) {
-            OmochaLogo(size = 64.dp)
+            OmochaLogo(size = 72.dp)
 
             Spacer(modifier = Modifier.height(24.dp))
 
             Text(
                 text = "Kyoto-Matcha",
-                fontSize = 24.sp,
+                fontSize = 28.sp,
                 fontWeight = FontWeight.Bold,
-                color = PrimaryDarkGreen,
+                color = White,
                 letterSpacing = 1.sp
             )
 
@@ -56,7 +56,8 @@ fun SplashScreen(
             Text(
                 text = "Operasional kedai, lebih mudah.",
                 fontSize = 14.sp,
-                color = TextMuted
+                fontWeight = FontWeight.Medium,
+                color = BackgroundCream.copy(alpha = 0.85f)
             )
         }
 
@@ -69,7 +70,7 @@ fun SplashScreen(
             Text(
                 text = "Satu kedai, satu tim, lebih teratur.",
                 fontSize = 13.sp,
-                color = TextMuted
+                color = BackgroundCream.copy(alpha = 0.7f)
             )
         }
     }

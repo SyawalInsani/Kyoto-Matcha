@@ -5,25 +5,26 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import androidx.compose.ui.platform.LocalContext
 import com.example.kyotomatcha.data.local.SessionManager
-import com.example.kyotomatcha.util.CurrencyUtil
 import com.example.kyotomatcha.ui.theme.BackgroundCream
 import com.example.kyotomatcha.ui.theme.CardBackground
-import com.example.kyotomatcha.ui.theme.MatchaGreen
 import com.example.kyotomatcha.ui.theme.PrimaryDarkGreen
 import com.example.kyotomatcha.ui.theme.TextMuted
 import com.example.kyotomatcha.ui.theme.White
+import com.example.kyotomatcha.util.CurrencyUtil
 
 @Composable
 fun QrisPaymentScreen(
@@ -60,7 +61,7 @@ fun QrisPaymentScreen(
                             .fillMaxWidth()
                             .height(52.dp),
                         shape = RoundedCornerShape(26.dp),
-                        colors = ButtonDefaults.buttonColors(containerColor = MatchaGreen)
+                        colors = ButtonDefaults.buttonColors(containerColor = PrimaryDarkGreen)
                     ) {
                         Text(
                             text = "Foto Bukti Bayar",
@@ -76,14 +77,14 @@ fun QrisPaymentScreen(
                             .fillMaxWidth()
                             .height(52.dp),
                         shape = RoundedCornerShape(26.dp),
-                        border = androidx.compose.foundation.BorderStroke(1.dp, MatchaGreen),
-                        colors = ButtonDefaults.outlinedButtonColors(contentColor = MatchaGreen)
+                        border = androidx.compose.foundation.BorderStroke(1.5.dp, PrimaryDarkGreen),
+                        colors = ButtonDefaults.outlinedButtonColors(contentColor = PrimaryDarkGreen)
                     ) {
                         Text(
                             text = "Simpan (Menunggu Bayar)",
                             fontSize = 15.sp,
                             fontWeight = FontWeight.Bold,
-                            color = MatchaGreen
+                            color = PrimaryDarkGreen
                         )
                     }
                 }
@@ -102,19 +103,19 @@ fun QrisPaymentScreen(
             // Top App Bar
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(12.dp)
+                horizontalArrangement = Arrangement.spacedBy(4.dp)
             ) {
-                Text(
-                    text = "←",
-                    fontSize = 22.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = PrimaryDarkGreen,
-                    modifier = Modifier.clickable { onNavigateBack() }
-                )
+                IconButton(onClick = onNavigateBack) {
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                        contentDescription = "Kembali",
+                        tint = PrimaryDarkGreen
+                    )
+                }
                 Column {
                     Text(
                         text = "Pembayaran QRIS",
-                        fontSize = 16.sp,
+                        fontSize = 17.sp,
                         fontWeight = FontWeight.Bold,
                         color = PrimaryDarkGreen
                     )
@@ -131,9 +132,9 @@ fun QrisPaymentScreen(
             // Total Card
             Surface(
                 modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(16.dp),
+                shape = RoundedCornerShape(20.dp),
                 color = White,
-                shadowElevation = 1.dp
+                shadowElevation = 2.dp
             ) {
                 Row(
                     modifier = Modifier
@@ -171,8 +172,7 @@ fun QrisPaymentScreen(
 
                     // QR Code box placeholder
                     Surface(
-                        modifier = Modifier
-                            .size(200.dp),
+                        modifier = Modifier.size(200.dp),
                         shape = RoundedCornerShape(16.dp),
                         color = CardBackground,
                         border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFFE2DDD0))
@@ -201,7 +201,7 @@ fun QrisPaymentScreen(
                             text = "Menunggu pelanggan membayar",
                             modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
                             fontSize = 12.sp,
-                            fontWeight = FontWeight.Medium,
+                            fontWeight = FontWeight.Bold,
                             color = Color(0xFFD97706)
                         )
                     }
