@@ -62,13 +62,22 @@ fun ExpenseScreen(
                 title = {
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(10.dp)
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
                         OmochaLogo(size = 32.dp)
                         Column {
-                            Text(text = "Pengeluaran", fontSize = 18.sp, fontWeight = FontWeight.Bold, color = PrimaryDarkGreen)
-                            Text(text = "$userName · Kyoto-Matcha", fontSize = 12.sp, color = TextMuted)
+                            Text(text = "Catatan Pengeluaran", fontSize = 17.sp, fontWeight = FontWeight.Bold, color = PrimaryDarkGreen)
+                            Text(text = "$userName · Kyoto-Matcha", fontSize = 11.sp, color = TextMuted)
                         }
+                    }
+                },
+                navigationIcon = {
+                    IconButton(onClick = onNavigateBack) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = "Kembali",
+                            tint = PrimaryDarkGreen
+                        )
                     }
                 },
                 actions = {
@@ -124,12 +133,12 @@ fun ExpenseScreen(
                     Text(
                         text = if (selectedDayFilter == null) "Filter tanggal" else "Tanggal dipilih",
                         fontSize = 12.sp,
-                        fontWeight = FontWeight.Medium,
+                        fontWeight = FontWeight.Bold,
                         color = PrimaryDarkGreen,
                         modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
                     )
                 }
-                Text(text = selectedDateText, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = PrimaryDarkGreen)
+                Text(text = selectedDateText, fontSize = 13.sp, fontWeight = FontWeight.Bold, color = PrimaryDarkGreen)
             }
 
             Spacer(modifier = Modifier.height(16.dp))
@@ -138,7 +147,7 @@ fun ExpenseScreen(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(20.dp),
                 color = White,
-                shadowElevation = 1.dp
+                shadowElevation = 2.dp
             ) {
                 Column(modifier = Modifier.padding(20.dp)) {
                     Text(text = "Total pengeluaran ($selectedDateText)", fontSize = 12.sp, color = TextMuted)
@@ -162,7 +171,7 @@ fun ExpenseScreen(
                         text = "Reset filter",
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Bold,
-                        color = MatchaGreen,
+                        color = PrimaryDarkGreen,
                         modifier = Modifier.clickable {
                             selectedDayFilter = null
                             selectedDateText = DateUtil.getCurrentDateFormatted()
@@ -210,9 +219,9 @@ fun ExpenseScreen(
                     .fillMaxWidth()
                     .height(52.dp),
                 shape = RoundedCornerShape(26.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = MatchaGreen)
+                colors = ButtonDefaults.buttonColors(containerColor = PrimaryDarkGreen)
             ) {
-                Text(text = "Catat Pengeluaran", fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = White)
+                Text(text = "Catat Pengeluaran", fontSize = 16.sp, fontWeight = FontWeight.Bold, color = White)
             }
 
             Spacer(modifier = Modifier.height(20.dp))
@@ -446,9 +455,9 @@ fun ExpenseCalendarGridDialog(
 fun ExpenseItemCard(title: String, category: String, amount: String, time: String, date: String, branch: String) {
     Surface(
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(16.dp),
+        shape = RoundedCornerShape(20.dp),
         color = White,
-        shadowElevation = 1.dp
+        shadowElevation = 2.dp
     ) {
         Row(
             modifier = Modifier

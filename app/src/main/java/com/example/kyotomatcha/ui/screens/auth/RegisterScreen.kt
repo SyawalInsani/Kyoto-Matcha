@@ -8,6 +8,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.*
@@ -24,6 +25,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.kyotomatcha.ui.theme.BackgroundCream
+import com.example.kyotomatcha.ui.theme.CardBackground
 import com.example.kyotomatcha.ui.theme.MatchaGreen
 import com.example.kyotomatcha.ui.theme.PrimaryDarkGreen
 import com.example.kyotomatcha.ui.theme.TextMuted
@@ -64,7 +66,7 @@ fun RegisterScreen(
             .background(BackgroundCream)
             .statusBarsPadding()
             .navigationBarsPadding()
-            .padding(24.dp)
+            .padding(20.dp)
     ) {
         Column(
             modifier = Modifier
@@ -75,28 +77,28 @@ fun RegisterScreen(
             // Top Bar
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(12.dp)
+                horizontalArrangement = Arrangement.spacedBy(4.dp)
             ) {
+                IconButton(onClick = onNavigateToLogin) {
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                        contentDescription = "Kembali",
+                        tint = PrimaryDarkGreen
+                    )
+                }
                 Text(
-                    text = "←",
-                    fontSize = 22.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = PrimaryDarkGreen,
-                    modifier = Modifier.clickable { onNavigateToLogin() }
-                )
-                Text(
-                    text = "Daftar",
+                    text = "Daftar Akun",
                     fontSize = 18.sp,
-                    fontWeight = FontWeight.SemiBold,
+                    fontWeight = FontWeight.Bold,
                     color = PrimaryDarkGreen
                 )
             }
 
-            Spacer(modifier = Modifier.height(24.dp))
+            Spacer(modifier = Modifier.height(16.dp))
 
             Text(
                 text = "Buat akun Kyoto-Matcha",
-                fontSize = 24.sp,
+                fontSize = 22.sp,
                 fontWeight = FontWeight.Bold,
                 color = PrimaryDarkGreen
             )
@@ -104,8 +106,8 @@ fun RegisterScreen(
             Spacer(modifier = Modifier.height(6.dp))
 
             Text(
-                text = "Daftar untuk bergabung dengan tim kedai.",
-                fontSize = 14.sp,
+                text = "Daftar untuk bergabung dengan tim operasional kedai.",
+                fontSize = 13.sp,
                 color = TextMuted
             )
 
@@ -133,162 +135,174 @@ fun RegisterScreen(
                 }
             }
 
-            Spacer(modifier = Modifier.height(24.dp))
+            Spacer(modifier = Modifier.height(20.dp))
 
-            // Nama lengkap
-            Text(text = "Nama lengkap", fontSize = 13.sp, fontWeight = FontWeight.Medium, color = PrimaryDarkGreen)
-            Spacer(modifier = Modifier.height(6.dp))
-            OutlinedTextField(
-                value = fullName,
-                onValueChange = { viewModel.setFullName(it) },
+            // Form Fields Card Container
+            Surface(
                 modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(12.dp),
-                colors = OutlinedTextFieldDefaults.colors(
-                    focusedBorderColor = if (nameError) Color.Red else MatchaGreen,
-                    unfocusedBorderColor = if (nameError) Color.Red else Color(0xFFE2DDD0),
-                    focusedContainerColor = White,
-                    unfocusedContainerColor = White
-                ),
-                singleLine = true
-            )
-            if (nameError) {
-                Spacer(modifier = Modifier.height(4.dp))
-                Text(text = "Nama lengkap wajib diisi.", fontSize = 11.sp, color = Color(0xFFC53030))
-            }
-
-            Spacer(modifier = Modifier.height(16.dp))
-
-            // Email
-            Text(text = "Email", fontSize = 13.sp, fontWeight = FontWeight.Medium, color = PrimaryDarkGreen)
-            Spacer(modifier = Modifier.height(6.dp))
-            OutlinedTextField(
-                value = email,
-                onValueChange = { viewModel.setRegisterEmail(it) },
-                modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(12.dp),
-                colors = OutlinedTextFieldDefaults.colors(
-                    focusedBorderColor = if (emailError) Color.Red else MatchaGreen,
-                    unfocusedBorderColor = if (emailError) Color.Red else Color(0xFFE2DDD0),
-                    focusedContainerColor = White,
-                    unfocusedContainerColor = White
-                ),
-                singleLine = true,
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email)
-            )
-            if (emailError) {
-                Spacer(modifier = Modifier.height(4.dp))
-                Text(text = emailErrorText.ifEmpty { "Masukkan alamat email yang valid." }, fontSize = 11.sp, color = Color(0xFFC53030))
-            }
-
-            Spacer(modifier = Modifier.height(16.dp))
-
-            // Nomor telepon
-            Text(text = "Nomor telepon", fontSize = 13.sp, fontWeight = FontWeight.Medium, color = PrimaryDarkGreen)
-            Spacer(modifier = Modifier.height(6.dp))
-            OutlinedTextField(
-                value = phone,
-                onValueChange = { viewModel.setPhoneNumber(it) },
-                modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(12.dp),
-                colors = OutlinedTextFieldDefaults.colors(
-                    focusedBorderColor = if (phoneError) Color.Red else MatchaGreen,
-                    unfocusedBorderColor = if (phoneError) Color.Red else Color(0xFFE2DDD0),
-                    focusedContainerColor = White,
-                    unfocusedContainerColor = White
-                ),
-                singleLine = true,
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone)
-            )
-            if (phoneError) {
-                Spacer(modifier = Modifier.height(4.dp))
-                Text(text = phoneErrorText.ifEmpty { "Nomor telepon wajib diisi." }, fontSize = 11.sp, color = Color(0xFFC53030))
-            }
-
-            Spacer(modifier = Modifier.height(16.dp))
-
-            // Kata sandi
-            Text(text = "Kata sandi", fontSize = 13.sp, fontWeight = FontWeight.Medium, color = PrimaryDarkGreen)
-            Spacer(modifier = Modifier.height(6.dp))
-            OutlinedTextField(
-                value = password,
-                onValueChange = { viewModel.setRegisterPassword(it) },
-                modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(12.dp),
-                colors = OutlinedTextFieldDefaults.colors(
-                    focusedBorderColor = if (passwordError) Color.Red else MatchaGreen,
-                    unfocusedBorderColor = if (passwordError) Color.Red else Color(0xFFE2DDD0),
-                    focusedContainerColor = White,
-                    unfocusedContainerColor = White
-                ),
-                singleLine = true,
-                visualTransformation = if (passwordVisible) VisualTransformation.None else PasswordVisualTransformation(),
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
-                trailingIcon = {
-                    IconButton(onClick = { passwordVisible = !passwordVisible }) {
-                        Icon(
-                            imageVector = if (passwordVisible) Icons.Filled.Visibility else Icons.Filled.VisibilityOff,
-                            contentDescription = "Toggle password visibility",
-                            tint = TextMuted,
-                            modifier = Modifier.size(20.dp)
-                        )
-                    }
-                }
-            )
-            Spacer(modifier = Modifier.height(4.dp))
-            if (passwordError) {
-                Text(text = passwordErrorText.ifEmpty { "Kata sandi minimal 8 karakter." }, fontSize = 11.sp, color = Color(0xFFC53030))
-            } else {
-                Text(text = "Gunakan minimal 8 karakter, huruf dan angka.", fontSize = 11.sp, color = TextMuted)
-            }
-
-            Spacer(modifier = Modifier.height(16.dp))
-
-            // Konfirmasi kata sandi
-            Text(text = "Konfirmasi kata sandi", fontSize = 13.sp, fontWeight = FontWeight.Medium, color = PrimaryDarkGreen)
-            Spacer(modifier = Modifier.height(6.dp))
-            OutlinedTextField(
-                value = confirmPassword,
-                onValueChange = { viewModel.setConfirmPassword(it) },
-                modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(12.dp),
-                colors = OutlinedTextFieldDefaults.colors(
-                    focusedBorderColor = if (confirmError) Color.Red else MatchaGreen,
-                    unfocusedBorderColor = if (confirmError) Color.Red else Color(0xFFE2DDD0),
-                    focusedContainerColor = White,
-                    unfocusedContainerColor = White
-                ),
-                singleLine = true,
-                visualTransformation = if (confirmPasswordVisible) VisualTransformation.None else PasswordVisualTransformation(),
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
-                trailingIcon = {
-                    IconButton(onClick = { confirmPasswordVisible = !confirmPasswordVisible }) {
-                        Icon(
-                            imageVector = if (confirmPasswordVisible) Icons.Filled.Visibility else Icons.Filled.VisibilityOff,
-                            contentDescription = "Toggle password visibility",
-                            tint = TextMuted,
-                            modifier = Modifier.size(20.dp)
-                        )
-                    }
-                }
-            )
-            if (confirmError) {
-                Spacer(modifier = Modifier.height(4.dp))
-                Text(text = "Konfirmasi kata sandi tidak cocok.", fontSize = 11.sp, color = Color(0xFFC53030))
-            }
-
-            Spacer(modifier = Modifier.height(12.dp))
-
-            // Terms Checkbox
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.clickable { viewModel.setAgreeTerms(!agreeTerms) }
+                shape = RoundedCornerShape(24.dp),
+                color = White,
+                shadowElevation = 2.dp
             ) {
-                Checkbox(
-                    checked = agreeTerms,
-                    onCheckedChange = { viewModel.setAgreeTerms(it) },
-                    colors = CheckboxDefaults.colors(checkedColor = MatchaGreen)
-                )
-                Text(text = "Saya menyetujui Syarat & Ketentuan", fontSize = 13.sp, color = PrimaryDarkGreen)
+                Column(
+                    modifier = Modifier.padding(20.dp)
+                ) {
+                    // Nama lengkap
+                    Text(text = "Nama lengkap", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = PrimaryDarkGreen)
+                    Spacer(modifier = Modifier.height(6.dp))
+                    OutlinedTextField(
+                        value = fullName,
+                        onValueChange = { viewModel.setFullName(it) },
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(12.dp),
+                        colors = OutlinedTextFieldDefaults.colors(
+                            focusedBorderColor = if (nameError) Color.Red else PrimaryDarkGreen,
+                            unfocusedBorderColor = if (nameError) Color.Red else Color(0xFFE2DDD0),
+                            focusedContainerColor = CardBackground.copy(alpha = 0.3f),
+                            unfocusedContainerColor = CardBackground.copy(alpha = 0.3f)
+                        ),
+                        singleLine = true
+                    )
+                    if (nameError) {
+                        Spacer(modifier = Modifier.height(4.dp))
+                        Text(text = "Nama lengkap wajib diisi.", fontSize = 11.sp, color = Color(0xFFC53030))
+                    }
+
+                    Spacer(modifier = Modifier.height(14.dp))
+
+                    // Email
+                    Text(text = "Email", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = PrimaryDarkGreen)
+                    Spacer(modifier = Modifier.height(6.dp))
+                    OutlinedTextField(
+                        value = email,
+                        onValueChange = { viewModel.setRegisterEmail(it) },
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(12.dp),
+                        colors = OutlinedTextFieldDefaults.colors(
+                            focusedBorderColor = if (emailError) Color.Red else PrimaryDarkGreen,
+                            unfocusedBorderColor = if (emailError) Color.Red else Color(0xFFE2DDD0),
+                            focusedContainerColor = CardBackground.copy(alpha = 0.3f),
+                            unfocusedContainerColor = CardBackground.copy(alpha = 0.3f)
+                        ),
+                        singleLine = true,
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email)
+                    )
+                    if (emailError) {
+                        Spacer(modifier = Modifier.height(4.dp))
+                        Text(text = emailErrorText.ifEmpty { "Masukkan alamat email yang valid." }, fontSize = 11.sp, color = Color(0xFFC53030))
+                    }
+
+                    Spacer(modifier = Modifier.height(14.dp))
+
+                    // Nomor telepon
+                    Text(text = "Nomor telepon", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = PrimaryDarkGreen)
+                    Spacer(modifier = Modifier.height(6.dp))
+                    OutlinedTextField(
+                        value = phone,
+                        onValueChange = { viewModel.setPhoneNumber(it) },
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(12.dp),
+                        colors = OutlinedTextFieldDefaults.colors(
+                            focusedBorderColor = if (phoneError) Color.Red else PrimaryDarkGreen,
+                            unfocusedBorderColor = if (phoneError) Color.Red else Color(0xFFE2DDD0),
+                            focusedContainerColor = CardBackground.copy(alpha = 0.3f),
+                            unfocusedContainerColor = CardBackground.copy(alpha = 0.3f)
+                        ),
+                        singleLine = true,
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone)
+                    )
+                    if (phoneError) {
+                        Spacer(modifier = Modifier.height(4.dp))
+                        Text(text = phoneErrorText.ifEmpty { "Nomor telepon wajib diisi." }, fontSize = 11.sp, color = Color(0xFFC53030))
+                    }
+
+                    Spacer(modifier = Modifier.height(14.dp))
+
+                    // Kata sandi
+                    Text(text = "Kata sandi", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = PrimaryDarkGreen)
+                    Spacer(modifier = Modifier.height(6.dp))
+                    OutlinedTextField(
+                        value = password,
+                        onValueChange = { viewModel.setRegisterPassword(it) },
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(12.dp),
+                        colors = OutlinedTextFieldDefaults.colors(
+                            focusedBorderColor = if (passwordError) Color.Red else PrimaryDarkGreen,
+                            unfocusedBorderColor = if (passwordError) Color.Red else Color(0xFFE2DDD0),
+                            focusedContainerColor = CardBackground.copy(alpha = 0.3f),
+                            unfocusedContainerColor = CardBackground.copy(alpha = 0.3f)
+                        ),
+                        singleLine = true,
+                        visualTransformation = if (passwordVisible) VisualTransformation.None else PasswordVisualTransformation(),
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+                        trailingIcon = {
+                            IconButton(onClick = { passwordVisible = !passwordVisible }) {
+                                Icon(
+                                    imageVector = if (passwordVisible) Icons.Filled.Visibility else Icons.Filled.VisibilityOff,
+                                    contentDescription = "Toggle password visibility",
+                                    tint = TextMuted,
+                                    modifier = Modifier.size(20.dp)
+                                )
+                            }
+                        }
+                    )
+                    Spacer(modifier = Modifier.height(4.dp))
+                    if (passwordError) {
+                        Text(text = passwordErrorText.ifEmpty { "Kata sandi minimal 8 karakter." }, fontSize = 11.sp, color = Color(0xFFC53030))
+                    } else {
+                        Text(text = "Gunakan minimal 8 karakter, huruf dan angka.", fontSize = 11.sp, color = TextMuted)
+                    }
+
+                    Spacer(modifier = Modifier.height(14.dp))
+
+                    // Konfirmasi kata sandi
+                    Text(text = "Konfirmasi kata sandi", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = PrimaryDarkGreen)
+                    Spacer(modifier = Modifier.height(6.dp))
+                    OutlinedTextField(
+                        value = confirmPassword,
+                        onValueChange = { viewModel.setConfirmPassword(it) },
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(12.dp),
+                        colors = OutlinedTextFieldDefaults.colors(
+                            focusedBorderColor = if (confirmError) Color.Red else PrimaryDarkGreen,
+                            unfocusedBorderColor = if (confirmError) Color.Red else Color(0xFFE2DDD0),
+                            focusedContainerColor = CardBackground.copy(alpha = 0.3f),
+                            unfocusedContainerColor = CardBackground.copy(alpha = 0.3f)
+                        ),
+                        singleLine = true,
+                        visualTransformation = if (confirmPasswordVisible) VisualTransformation.None else PasswordVisualTransformation(),
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+                        trailingIcon = {
+                            IconButton(onClick = { confirmPasswordVisible = !confirmPasswordVisible }) {
+                                Icon(
+                                    imageVector = if (confirmPasswordVisible) Icons.Filled.Visibility else Icons.Filled.VisibilityOff,
+                                    contentDescription = "Toggle password visibility",
+                                    tint = TextMuted,
+                                    modifier = Modifier.size(20.dp)
+                                )
+                            }
+                        }
+                    )
+                    if (confirmError) {
+                        Spacer(modifier = Modifier.height(4.dp))
+                        Text(text = "Konfirmasi kata sandi tidak cocok.", fontSize = 11.sp, color = Color(0xFFC53030))
+                    }
+
+                    Spacer(modifier = Modifier.height(14.dp))
+
+                    // Terms Checkbox
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier.clickable { viewModel.setAgreeTerms(!agreeTerms) }
+                    ) {
+                        Checkbox(
+                            checked = agreeTerms,
+                            onCheckedChange = { viewModel.setAgreeTerms(it) },
+                            colors = CheckboxDefaults.colors(checkedColor = PrimaryDarkGreen)
+                        )
+                        Text(text = "Saya menyetujui Syarat & Ketentuan", fontSize = 13.sp, color = PrimaryDarkGreen, fontWeight = FontWeight.Medium)
+                    }
+                }
             }
 
             Spacer(modifier = Modifier.height(24.dp))
@@ -301,9 +315,9 @@ fun RegisterScreen(
                     .fillMaxWidth()
                     .height(52.dp),
                 shape = RoundedCornerShape(26.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = MatchaGreen)
+                colors = ButtonDefaults.buttonColors(containerColor = PrimaryDarkGreen)
             ) {
-                Text(text = "Daftar", fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = White)
+                Text(text = "Daftar Akun", fontSize = 16.sp, fontWeight = FontWeight.Bold, color = White)
             }
 
             Spacer(modifier = Modifier.height(20.dp))

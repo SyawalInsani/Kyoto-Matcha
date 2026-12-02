@@ -6,11 +6,17 @@ import androidx.compose.runtime.Composable
 
 private val LightColorScheme = lightColorScheme(
     primary = MatchaGreen,
-    background = BackgroundCream,
-    surface = CardBackground,
     onPrimary = White,
+    primaryContainer = CardBackground,
+    onPrimaryContainer = PrimaryDarkGreen,
+    secondary = PrimaryDarkGreen,
+    onSecondary = White,
+    background = BackgroundCream,
     onBackground = PrimaryDarkGreen,
-    onSurface = PrimaryDarkGreen
+    surface = White,
+    onSurface = PrimaryDarkGreen,
+    surfaceVariant = CardBackground,
+    onSurfaceVariant = TextMuted
 )
 
 @Composable

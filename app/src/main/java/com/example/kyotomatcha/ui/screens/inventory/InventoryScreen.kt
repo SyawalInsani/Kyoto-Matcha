@@ -49,7 +49,6 @@ fun InventoryScreen(
     val loadError by viewModel.loadError.collectAsState()
     val isLoading by viewModel.isLoading.collectAsState()
 
-    // Muat ulang tiap kali layar dibuka (stok bisa berubah dari pesanan atau perangkat lain).
     LaunchedEffect(Unit) { viewModel.refresh() }
 
     val visible = items.filter {
@@ -102,7 +101,7 @@ fun InventoryScreen(
                 ) {
                     OmochaLogo(size = 36.dp)
                     Column {
-                        Text(text = "Inventaris", fontSize = 20.sp, fontWeight = FontWeight.Bold, color = PrimaryDarkGreen)
+                        Text(text = "Inventaris Stok", fontSize = 18.sp, fontWeight = FontWeight.Bold, color = PrimaryDarkGreen)
                         Text(text = "Kyoto-Matcha · $currentDate", fontSize = 12.sp, color = TextMuted)
                     }
                 }
@@ -121,9 +120,9 @@ fun InventoryScreen(
             // Ringkasan dari server
             Surface(
                 modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(16.dp),
+                shape = RoundedCornerShape(20.dp),
                 color = White,
-                shadowElevation = 1.dp
+                shadowElevation = 2.dp
             ) {
                 Row(
                     modifier = Modifier
@@ -144,14 +143,14 @@ fun InventoryScreen(
                 value = searchQuery,
                 onValueChange = { searchQuery = it },
                 placeholder = { Text("Cari item...", color = TextMuted) },
-                leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null, tint = TextMuted) },
+                leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null, tint = PrimaryDarkGreen) },
                 singleLine = true,
                 shape = RoundedCornerShape(16.dp),
                 colors = OutlinedTextFieldDefaults.colors(
                     focusedContainerColor = White,
                     unfocusedContainerColor = White,
                     disabledContainerColor = White,
-                    focusedBorderColor = MatchaGreen,
+                    focusedBorderColor = PrimaryDarkGreen,
                     unfocusedBorderColor = Color.Transparent
                 ),
                 modifier = Modifier.fillMaxWidth()
@@ -168,7 +167,7 @@ fun InventoryScreen(
                         shape = RoundedCornerShape(12.dp),
                         contentPadding = PaddingValues(horizontal = 20.dp, vertical = 8.dp)
                     ) {
-                        Text(text = label, color = if (isSelected) White else PrimaryDarkGreen, fontWeight = FontWeight.Medium, fontSize = 13.sp)
+                        Text(text = label, color = if (isSelected) White else PrimaryDarkGreen, fontWeight = FontWeight.Bold, fontSize = 13.sp)
                     }
                 }
             }
@@ -182,11 +181,11 @@ fun InventoryScreen(
                         .weight(1f)
                         .height(50.dp),
                     shape = RoundedCornerShape(16.dp),
-                    colors = ButtonDefaults.buttonColors(containerColor = MatchaGreen)
+                    colors = ButtonDefaults.buttonColors(containerColor = PrimaryDarkGreen)
                 ) {
-                    Icon(Icons.Filled.SouthEast, contentDescription = null, modifier = Modifier.size(18.dp))
+                    Icon(Icons.Filled.SouthEast, contentDescription = null, modifier = Modifier.size(18.dp), tint = White)
                     Spacer(modifier = Modifier.width(8.dp))
-                    Text(text = "Stok Masuk", fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
+                    Text(text = "Stok Masuk", fontWeight = FontWeight.Bold, fontSize = 14.sp, color = White)
                 }
                 OutlinedButton(
                     onClick = onNavigateToStockOut,
@@ -194,12 +193,12 @@ fun InventoryScreen(
                         .weight(1f)
                         .height(50.dp),
                     shape = RoundedCornerShape(16.dp),
-                    border = ButtonDefaults.outlinedButtonBorder.copy(width = 1.dp),
+                    border = androidx.compose.foundation.BorderStroke(1.5.dp, PrimaryDarkGreen),
                     colors = ButtonDefaults.outlinedButtonColors(contentColor = PrimaryDarkGreen, containerColor = White)
                 ) {
-                    Icon(Icons.Filled.NorthEast, contentDescription = null, modifier = Modifier.size(18.dp))
+                    Icon(Icons.Filled.NorthEast, contentDescription = null, modifier = Modifier.size(18.dp), tint = PrimaryDarkGreen)
                     Spacer(modifier = Modifier.width(8.dp))
-                    Text(text = "Stok Keluar", fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
+                    Text(text = "Stok Keluar", fontWeight = FontWeight.Bold, fontSize = 14.sp, color = PrimaryDarkGreen)
                 }
             }
 
@@ -211,9 +210,9 @@ fun InventoryScreen(
                     shape = RoundedCornerShape(16.dp),
                     colors = ButtonDefaults.outlinedButtonColors(contentColor = PrimaryDarkGreen, containerColor = White)
                 ) {
-                    Icon(Icons.Filled.Add, contentDescription = null, modifier = Modifier.size(18.dp))
+                    Icon(Icons.Filled.Add, contentDescription = null, modifier = Modifier.size(18.dp), tint = PrimaryDarkGreen)
                     Spacer(modifier = Modifier.width(8.dp))
-                    Text(text = "Tambah Item Baru", fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
+                    Text(text = "Tambah Item Baru", fontWeight = FontWeight.Bold, fontSize = 13.sp, color = PrimaryDarkGreen)
                 }
             }
 
@@ -233,6 +232,7 @@ fun InventoryScreen(
                 Text(
                     text = "$categoryCount item · Riwayat",
                     fontSize = 12.sp,
+                    fontWeight = FontWeight.Bold,
                     color = PrimaryDarkGreen,
                     modifier = Modifier.clickable { onNavigateToHistory() }
                 )
@@ -313,7 +313,7 @@ private fun MessageBlock(title: String, body: String, action: String?, onAction:
                 shape = RoundedCornerShape(16.dp),
                 colors = ButtonDefaults.outlinedButtonColors(containerColor = White)
             ) {
-                Text(text = action, color = PrimaryDarkGreen, fontWeight = FontWeight.SemiBold)
+                Text(text = action, color = PrimaryDarkGreen, fontWeight = FontWeight.Bold)
             }
         }
     }
@@ -350,8 +350,8 @@ private fun AddItemDialog(defaultCategory: String, viewModel: InventoryViewModel
                         if (result == null) onDismiss() else error = result
                     }
                 },
-                colors = ButtonDefaults.buttonColors(containerColor = MatchaGreen)
-            ) { Text("Simpan", color = White) }
+                colors = ButtonDefaults.buttonColors(containerColor = PrimaryDarkGreen)
+            ) { Text("Simpan", color = White, fontWeight = FontWeight.Bold) }
         },
         dismissButton = { TextButton(onClick = onDismiss) { Text("Batal", color = PrimaryDarkGreen) } },
         containerColor = White
@@ -371,6 +371,7 @@ private fun ChipRow(options: List<Pair<String, String>>, selected: String, onSel
                 Text(
                     text = label,
                     fontSize = 12.sp,
+                    fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
                     color = if (isSelected) White else PrimaryDarkGreen,
                     modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
                 )
@@ -383,9 +384,9 @@ private fun ChipRow(options: List<Pair<String, String>>, selected: String, onSel
 fun InventoryItemCard(item: StockItemDto) {
     Surface(
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(16.dp),
+        shape = RoundedCornerShape(20.dp),
         color = White,
-        shadowElevation = 1.dp
+        shadowElevation = 2.dp
     ) {
         Row(
             modifier = Modifier

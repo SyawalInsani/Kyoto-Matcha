@@ -85,4 +85,12 @@ class SessionManager(context: Context) {
             prefs.edit().putString("KEY_PROFILE_IMAGE_URI", uri).apply()
         }
     }
+
+    fun getSelectedLanguage(): String {
+        return prefs.getString("KEY_SELECTED_LANG", "id") ?: "id"
+    }
+
+    fun setSelectedLanguage(langCode: String) {
+        prefs.edit().putString("KEY_SELECTED_LANG", langCode).apply()
+    }
 }

@@ -9,7 +9,11 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Logout
 import androidx.compose.material.icons.filled.AccountCircle
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.DateRange
+import com.example.kyotomatcha.data.local.SessionManager
+import com.example.kyotomatcha.ui.screens.welcome.availableLanguages
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Inventory2
 import androidx.compose.material.icons.filled.Person
@@ -49,10 +53,17 @@ fun ProfileScreen(
     onInventoryClick: () -> Unit,
     viewModel: ProfileViewModel = viewModel()
 ) {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val sessionManager = remember { SessionManager(context) }
+    var selectedLangCode by remember { mutableStateOf(sessionManager.getSelectedLanguage()) }
+    var showLanguageDialog by remember { mutableStateOf(false) }
+    val currentLang = availableLanguages.find { it.code == selectedLangCode } ?: availableLanguages.first()
+
     val name by viewModel.name.collectAsState()
     val email by viewModel.email.collectAsState()
     val role by viewModel.role.collectAsState()
     val profileImageUri by viewModel.profileImageUri.collectAsState()
+    LaunchedEffect(Unit) { viewModel.refresh() }
     val scrollState = rememberScrollState()
     var showLogoutDialog by remember { mutableStateOf(false) }
     var showReportDialog by remember { mutableStateOf(false) }
@@ -205,6 +216,7 @@ fun ProfileScreen(
                         ProfileMenuRow(title = "Ajukan izin tidak hadir", onClick = onNavigateToLeave)
                     }
                     ProfileMenuRow(title = "Ubah profil", onClick = onNavigateToEditProfile)
+                    ProfileMenuRow(title = "Bahasa / Language (${currentLang.flag} ${currentLang.name})", onClick = { showLanguageDialog = true })
                     ProfileMenuRow(title = "Ubah kata sandi", onClick = onNavigateToChangePassword)
                     ProfileMenuRow(title = "Pengaturan notifikasi", onClick = onNavigateToNotifications)
                     ProfileMenuRow(title = "Laporkan masalah", onClick = { reportOk = false; reportStatus = ""; showReportDialog = true })
@@ -372,6 +384,81 @@ fun ProfileScreen(
                         Text(text = "Batal", color = PrimaryDarkGreen)
                     }
                 },
+                containerColor = White
+            )
+        }
+
+        // Language Selection Dialog
+        if (showLanguageDialog) {
+            AlertDialog(
+                onDismissRequest = { showLanguageDialog = false },
+                title = {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            text = "Pilih Bahasa / Language",
+                            fontSize = 16.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = PrimaryDarkGreen
+                        )
+                        IconButton(onClick = { showLanguageDialog = false }) {
+                            Icon(Icons.Filled.Close, contentDescription = "Tutup", tint = PrimaryDarkGreen)
+                        }
+                    }
+                },
+                text = {
+                    Column(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        availableLanguages.forEach { lang ->
+                            val isSelected = lang.code == currentLang.code
+                            Surface(
+                                shape = RoundedCornerShape(14.dp),
+                                color = if (isSelected) PrimaryDarkGreen else CardBackground,
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .clickable {
+                                        selectedLangCode = lang.code
+                                        sessionManager.setSelectedLanguage(lang.code)
+                                        showLanguageDialog = false
+                                    }
+                            ) {
+                                Row(
+                                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.SpaceBetween
+                                ) {
+                                    Row(
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.spacedBy(12.dp)
+                                    ) {
+                                        Text(text = lang.flag, fontSize = 22.sp)
+                                        Text(
+                                            text = lang.name,
+                                            fontSize = 14.sp,
+                                            fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
+                                            color = if (isSelected) White else PrimaryDarkGreen
+                                        )
+                                    }
+
+                                    if (isSelected) {
+                                        Icon(
+                                            imageVector = Icons.Filled.Check,
+                                            contentDescription = null,
+                                            tint = White,
+                                            modifier = Modifier.size(18.dp)
+                                        )
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                confirmButton = {},
                 containerColor = White
             )
         }

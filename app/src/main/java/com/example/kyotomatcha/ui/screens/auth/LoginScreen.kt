@@ -22,6 +22,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.kyotomatcha.ui.components.OmochaLogo
 import com.example.kyotomatcha.ui.theme.BackgroundCream
+import com.example.kyotomatcha.ui.theme.CardBackground
 import com.example.kyotomatcha.ui.theme.MatchaGreen
 import com.example.kyotomatcha.ui.theme.PrimaryDarkGreen
 import com.example.kyotomatcha.ui.theme.TextMuted
@@ -52,7 +53,7 @@ fun LoginScreen(
             .background(BackgroundCream)
             .statusBarsPadding()
             .navigationBarsPadding()
-            .padding(24.dp)
+            .padding(20.dp)
     ) {
         Column(
             modifier = Modifier.fillMaxSize(),
@@ -74,11 +75,11 @@ fun LoginScreen(
                     )
                 }
 
-                Spacer(modifier = Modifier.height(32.dp))
+                Spacer(modifier = Modifier.height(24.dp))
 
                 Text(
                     text = "Selamat datang kembali",
-                    fontSize = 24.sp,
+                    fontSize = 22.sp,
                     fontWeight = FontWeight.Bold,
                     color = PrimaryDarkGreen
                 )
@@ -87,7 +88,7 @@ fun LoginScreen(
 
                 Text(
                     text = "Masuk ke Kyoto-Matcha untuk mulai bekerja.",
-                    fontSize = 14.sp,
+                    fontSize = 13.sp,
                     color = TextMuted
                 )
 
@@ -115,100 +116,113 @@ fun LoginScreen(
                     }
                 }
 
-                Spacer(modifier = Modifier.height(24.dp))
+                Spacer(modifier = Modifier.height(20.dp))
 
-                // Email Field
-                Text(
-                    text = "Alamat email",
-                    fontSize = 13.sp,
-                    fontWeight = FontWeight.Medium,
-                    color = PrimaryDarkGreen
-                )
-                Spacer(modifier = Modifier.height(6.dp))
-                OutlinedTextField(
-                    value = email,
-                    onValueChange = { viewModel.setLoginEmail(it) },
+                // Form Card Container
+                Surface(
                     modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(12.dp),
-                    colors = OutlinedTextFieldDefaults.colors(
-                        focusedBorderColor = if (emailError) Color.Red else MatchaGreen,
-                        unfocusedBorderColor = if (emailError) Color.Red else Color(0xFFE2DDD0),
-                        focusedContainerColor = White,
-                        unfocusedContainerColor = White
-                    ),
-                    singleLine = true,
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email)
-                )
-                if (emailError) {
-                    Spacer(modifier = Modifier.height(4.dp))
-                    Text(
-                        text = emailErrorText,
-                        fontSize = 11.sp,
-                        color = Color(0xFFC53030)
-                    )
-                }
+                    shape = RoundedCornerShape(24.dp),
+                    color = White,
+                    shadowElevation = 2.dp
+                ) {
+                    Column(
+                        modifier = Modifier.padding(20.dp)
+                    ) {
+                        // Email Field
+                        Text(
+                            text = "Alamat email",
+                            fontSize = 13.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = PrimaryDarkGreen
+                        )
+                        Spacer(modifier = Modifier.height(6.dp))
+                        OutlinedTextField(
+                            value = email,
+                            onValueChange = { viewModel.setLoginEmail(it) },
+                            modifier = Modifier.fillMaxWidth(),
+                            shape = RoundedCornerShape(12.dp),
+                            colors = OutlinedTextFieldDefaults.colors(
+                                focusedBorderColor = if (emailError) Color.Red else PrimaryDarkGreen,
+                                unfocusedBorderColor = if (emailError) Color.Red else Color(0xFFE2DDD0),
+                                focusedContainerColor = CardBackground.copy(alpha = 0.3f),
+                                unfocusedContainerColor = CardBackground.copy(alpha = 0.3f)
+                            ),
+                            singleLine = true,
+                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email)
+                        )
+                        if (emailError) {
+                            Spacer(modifier = Modifier.height(4.dp))
+                            Text(
+                                text = emailErrorText,
+                                fontSize = 11.sp,
+                                color = Color(0xFFC53030)
+                            )
+                        }
 
-                Spacer(modifier = Modifier.height(16.dp))
+                        Spacer(modifier = Modifier.height(14.dp))
 
-                // Password Field
-                Text(
-                    text = "Kata sandi",
-                    fontSize = 13.sp,
-                    fontWeight = FontWeight.Medium,
-                    color = PrimaryDarkGreen
-                )
-                Spacer(modifier = Modifier.height(6.dp))
-                OutlinedTextField(
-                    value = password,
-                    onValueChange = { viewModel.setLoginPassword(it) },
-                    modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(12.dp),
-                    colors = OutlinedTextFieldDefaults.colors(
-                        focusedBorderColor = if (passwordError) Color.Red else MatchaGreen,
-                        unfocusedBorderColor = if (passwordError) Color.Red else Color(0xFFE2DDD0),
-                        focusedContainerColor = White,
-                        unfocusedContainerColor = White
-                    ),
-                    singleLine = true,
-                    visualTransformation = if (passwordVisible) VisualTransformation.None else PasswordVisualTransformation(),
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
-                    trailingIcon = {
-                        IconButton(onClick = { passwordVisible = !passwordVisible }) {
-                            Icon(
-                                imageVector = if (passwordVisible) Icons.Filled.Visibility else Icons.Filled.VisibilityOff,
-                                contentDescription = "Toggle password visibility",
-                                tint = TextMuted,
-                                modifier = Modifier.size(20.dp)
+                        // Password Field
+                        Text(
+                            text = "Kata sandi",
+                            fontSize = 13.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = PrimaryDarkGreen
+                        )
+                        Spacer(modifier = Modifier.height(6.dp))
+                        OutlinedTextField(
+                            value = password,
+                            onValueChange = { viewModel.setLoginPassword(it) },
+                            modifier = Modifier.fillMaxWidth(),
+                            shape = RoundedCornerShape(12.dp),
+                            colors = OutlinedTextFieldDefaults.colors(
+                                focusedBorderColor = if (passwordError) Color.Red else PrimaryDarkGreen,
+                                unfocusedBorderColor = if (passwordError) Color.Red else Color(0xFFE2DDD0),
+                                focusedContainerColor = CardBackground.copy(alpha = 0.3f),
+                                unfocusedContainerColor = CardBackground.copy(alpha = 0.3f)
+                            ),
+                            singleLine = true,
+                            visualTransformation = if (passwordVisible) VisualTransformation.None else PasswordVisualTransformation(),
+                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+                            trailingIcon = {
+                                IconButton(onClick = { passwordVisible = !passwordVisible }) {
+                                    Icon(
+                                        imageVector = if (passwordVisible) Icons.Filled.Visibility else Icons.Filled.VisibilityOff,
+                                        contentDescription = "Toggle password visibility",
+                                        tint = TextMuted,
+                                        modifier = Modifier.size(20.dp)
+                                    )
+                                }
+                            }
+                        )
+                        if (passwordError) {
+                            Spacer(modifier = Modifier.height(4.dp))
+                            Text(
+                                text = passwordErrorText,
+                                fontSize = 11.sp,
+                                color = Color(0xFFC53030)
+                            )
+                        }
+
+                        Spacer(modifier = Modifier.height(12.dp))
+
+                        // Remember Me Checkbox
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            modifier = Modifier.clickable { viewModel.setRememberMe(!rememberMe) }
+                        ) {
+                            Checkbox(
+                                checked = rememberMe,
+                                onCheckedChange = { viewModel.setRememberMe(it) },
+                                colors = CheckboxDefaults.colors(checkedColor = PrimaryDarkGreen)
+                            )
+                            Text(
+                                text = "Ingat saya",
+                                fontSize = 13.sp,
+                                fontWeight = FontWeight.Medium,
+                                color = PrimaryDarkGreen
                             )
                         }
                     }
-                )
-                if (passwordError) {
-                    Spacer(modifier = Modifier.height(4.dp))
-                    Text(
-                        text = passwordErrorText,
-                        fontSize = 11.sp,
-                        color = Color(0xFFC53030)
-                    )
-                }
-
-                Spacer(modifier = Modifier.height(12.dp))
-
-                // Remember Me Checkbox
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier.clickable { viewModel.setRememberMe(!rememberMe) }
-                ) {
-                    Checkbox(
-                        checked = rememberMe,
-                        onCheckedChange = { viewModel.setRememberMe(it) },
-                        colors = CheckboxDefaults.colors(checkedColor = MatchaGreen)
-                    )
-                    Text(
-                        text = "Ingat saya",
-                        fontSize = 13.sp,
-                        color = PrimaryDarkGreen
-                    )
                 }
 
                 Spacer(modifier = Modifier.height(24.dp))
@@ -221,12 +235,12 @@ fun LoginScreen(
                         .fillMaxWidth()
                         .height(52.dp),
                     shape = RoundedCornerShape(26.dp),
-                    colors = ButtonDefaults.buttonColors(containerColor = MatchaGreen)
+                    colors = ButtonDefaults.buttonColors(containerColor = PrimaryDarkGreen)
                 ) {
                     Text(
                         text = "Masuk",
                         fontSize = 16.sp,
-                        fontWeight = FontWeight.SemiBold,
+                        fontWeight = FontWeight.Bold,
                         color = White
                     )
                 }

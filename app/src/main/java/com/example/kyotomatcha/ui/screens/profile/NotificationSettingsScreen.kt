@@ -5,6 +5,8 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -58,7 +60,7 @@ fun NotificationSettingsScreen(
                             onNavigateBack()
                         },
                     shape = RoundedCornerShape(24.dp),
-                    color = MatchaGreen,
+                    color = PrimaryDarkGreen,
                     shadowElevation = 6.dp
                 ) {
                     Box(
@@ -90,15 +92,15 @@ fun NotificationSettingsScreen(
             // Top App Bar
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(12.dp)
+                horizontalArrangement = Arrangement.spacedBy(4.dp)
             ) {
-                Text(
-                    text = "←",
-                    fontSize = 22.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = PrimaryDarkGreen,
-                    modifier = Modifier.clickable { onNavigateBack() }
-                )
+                IconButton(onClick = onNavigateBack) {
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                        contentDescription = "Kembali",
+                        tint = PrimaryDarkGreen
+                    )
+                }
                 Text(
                     text = "Pengaturan notifikasi",
                     fontSize = 18.sp,
@@ -131,7 +133,7 @@ fun NotificationSettingsScreen(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(20.dp),
                 color = White,
-                shadowElevation = 1.dp
+                shadowElevation = 2.dp
             ) {
                 Column(
                     modifier = Modifier.padding(16.dp)
@@ -216,7 +218,7 @@ fun NotificationSwitchRow(
             onCheckedChange = onCheckedChange,
             colors = SwitchDefaults.colors(
                 checkedThumbColor = White,
-                checkedTrackColor = MatchaGreen
+                checkedTrackColor = PrimaryDarkGreen
             )
         )
     }

@@ -55,7 +55,7 @@ class OrderViewModel(application: Application) : AndroidViewModel(application) {
     private val _selectedSource = MutableStateFlow(sessionManager.getSelectedSource())
     val selectedSource: StateFlow<String> = _selectedSource.asStateFlow()
 
-    private val _selectedCategory = MutableStateFlow("Minuman")
+    private val _selectedCategory = MutableStateFlow("Semua")
     val selectedCategory: StateFlow<String> = _selectedCategory.asStateFlow()
 
     private val _searchQuery = MutableStateFlow("")

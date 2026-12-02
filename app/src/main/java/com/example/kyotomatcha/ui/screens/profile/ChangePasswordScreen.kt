@@ -6,6 +6,8 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -16,7 +18,7 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.kyotomatcha.ui.theme.BackgroundCream
-import com.example.kyotomatcha.ui.theme.MatchaGreen
+import com.example.kyotomatcha.ui.theme.CardBackground
 import com.example.kyotomatcha.ui.theme.PrimaryDarkGreen
 import com.example.kyotomatcha.ui.theme.TextMuted
 import com.example.kyotomatcha.ui.theme.White
@@ -48,8 +50,8 @@ fun ChangePasswordScreen(
                         .fillMaxWidth()
                         .padding(16.dp)
                         .clickable { onNavigateBack() },
-                    shape = RoundedCornerShape(24.dp),
-                    color = MatchaGreen,
+                    shape = RoundedCornerShape(26.dp),
+                    color = PrimaryDarkGreen,
                     shadowElevation = 6.dp
                 ) {
                     Box(
@@ -81,15 +83,15 @@ fun ChangePasswordScreen(
             // Top App Bar
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(12.dp)
+                horizontalArrangement = Arrangement.spacedBy(4.dp)
             ) {
-                Text(
-                    text = "←",
-                    fontSize = 22.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = PrimaryDarkGreen,
-                    modifier = Modifier.clickable { onNavigateBack() }
-                )
+                IconButton(onClick = onNavigateBack) {
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                        contentDescription = "Kembali",
+                        tint = PrimaryDarkGreen
+                    )
+                }
                 Text(
                     text = "Ubah kata sandi",
                     fontSize = 18.sp,
@@ -115,58 +117,74 @@ fun ChangePasswordScreen(
 
             Spacer(modifier = Modifier.height(24.dp))
 
-            Text(text = "Kata sandi saat ini", fontSize = 13.sp, fontWeight = FontWeight.Medium, color = PrimaryDarkGreen)
-            Spacer(modifier = Modifier.height(6.dp))
-            OutlinedTextField(
-                value = oldPass,
-                onValueChange = { oldPass = it },
+            Surface(
                 modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(12.dp),
-                visualTransformation = PasswordVisualTransformation(),
-                trailingIcon = { Text(text = "👁️", fontSize = 16.sp) },
-                singleLine = true
-            )
+                shape = RoundedCornerShape(20.dp),
+                color = White,
+                shadowElevation = 2.dp
+            ) {
+                Column(
+                    modifier = Modifier.padding(16.dp)
+                ) {
+                    Text(text = "Kata sandi saat ini", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = PrimaryDarkGreen)
+                    Spacer(modifier = Modifier.height(6.dp))
+                    OutlinedTextField(
+                        value = oldPass,
+                        onValueChange = { oldPass = it },
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(12.dp),
+                        visualTransformation = PasswordVisualTransformation(),
+                        colors = OutlinedTextFieldDefaults.colors(
+                            focusedBorderColor = PrimaryDarkGreen,
+                            unfocusedBorderColor = Color(0xFFE2DDD0)
+                        ),
+                        singleLine = true
+                    )
 
-            Spacer(modifier = Modifier.height(16.dp))
+                    Spacer(modifier = Modifier.height(16.dp))
 
-            Text(text = "Kata sandi baru", fontSize = 13.sp, fontWeight = FontWeight.Medium, color = PrimaryDarkGreen)
-            Spacer(modifier = Modifier.height(6.dp))
-            OutlinedTextField(
-                value = newPass,
-                onValueChange = { newPass = it },
-                modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(12.dp),
-                visualTransformation = PasswordVisualTransformation(),
-                trailingIcon = { Text(text = "👁️", fontSize = 16.sp) },
-                singleLine = true,
-                colors = OutlinedTextFieldDefaults.colors(
-                    focusedBorderColor = MatchaGreen,
-                    unfocusedBorderColor = Color(0xFFE2DDD0)
-                )
-            )
+                    Text(text = "Kata sandi baru", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = PrimaryDarkGreen)
+                    Spacer(modifier = Modifier.height(6.dp))
+                    OutlinedTextField(
+                        value = newPass,
+                        onValueChange = { newPass = it },
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(12.dp),
+                        visualTransformation = PasswordVisualTransformation(),
+                        colors = OutlinedTextFieldDefaults.colors(
+                            focusedBorderColor = PrimaryDarkGreen,
+                            unfocusedBorderColor = Color(0xFFE2DDD0)
+                        ),
+                        singleLine = true
+                    )
 
-            Spacer(modifier = Modifier.height(16.dp))
+                    Spacer(modifier = Modifier.height(16.dp))
 
-            Text(text = "Konfirmasi kata sandi baru", fontSize = 13.sp, fontWeight = FontWeight.Medium, color = PrimaryDarkGreen)
-            Spacer(modifier = Modifier.height(6.dp))
-            OutlinedTextField(
-                value = confirmPass,
-                onValueChange = { confirmPass = it },
-                modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(12.dp),
-                visualTransformation = PasswordVisualTransformation(),
-                trailingIcon = { Text(text = "👁️", fontSize = 16.sp) },
-                singleLine = true
-            )
+                    Text(text = "Konfirmasi kata sandi baru", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = PrimaryDarkGreen)
+                    Spacer(modifier = Modifier.height(6.dp))
+                    OutlinedTextField(
+                        value = confirmPass,
+                        onValueChange = { confirmPass = it },
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(12.dp),
+                        visualTransformation = PasswordVisualTransformation(),
+                        colors = OutlinedTextFieldDefaults.colors(
+                            focusedBorderColor = PrimaryDarkGreen,
+                            unfocusedBorderColor = Color(0xFFE2DDD0)
+                        ),
+                        singleLine = true
+                    )
+                }
+            }
 
             Spacer(modifier = Modifier.height(20.dp))
 
             // Ketentuan kata sandi Card
             Surface(
                 modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(16.dp),
+                shape = RoundedCornerShape(20.dp),
                 color = White,
-                shadowElevation = 1.dp
+                shadowElevation = 2.dp
             ) {
                 Column(
                     modifier = Modifier.padding(16.dp)
@@ -206,6 +224,6 @@ fun PasswordCheckItem(label: String, checked: Boolean) {
                 Text(text = if (checked) "✓" else "•", fontSize = 11.sp, color = if (checked) Color(0xFF137333) else TextMuted)
             }
         }
-        Text(text = label, fontSize = 12.sp, color = if (checked) PrimaryDarkGreen else TextMuted)
+        Text(text = label, fontSize = 12.sp, fontWeight = FontWeight.Medium, color = if (checked) PrimaryDarkGreen else TextMuted)
     }
 }

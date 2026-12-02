@@ -16,10 +16,8 @@ import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Inventory2
-import androidx.compose.material.icons.filled.Map
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.ShoppingBag
-import androidx.compose.material.icons.filled.Store
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -144,7 +142,7 @@ fun AbsensiScreen(
                     OmochaLogo(size = 32.dp)
                     Column {
                         Text(
-                            text = "Absensi",
+                            text = "Absensi Karyawan",
                             fontSize = 16.sp,
                             fontWeight = FontWeight.Bold,
                             color = PrimaryDarkGreen
@@ -160,7 +158,8 @@ fun AbsensiScreen(
                 // History Clock Icon
                 Surface(
                     shape = CircleShape,
-                    color = CardBackground,
+                    color = White,
+                    shadowElevation = 2.dp,
                     modifier = Modifier
                         .size(38.dp)
                         .clickable { onNavigateToHistory() }
@@ -207,7 +206,7 @@ fun AbsensiScreen(
                         text = gpsStatus,
                         modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
                         fontSize = 12.sp,
-                        fontWeight = FontWeight.Medium,
+                        fontWeight = FontWeight.Bold,
                         color = if (gpsValid) Color(0xFF137333) else Color(0xFFC53030)
                     )
                 }
@@ -215,12 +214,12 @@ fun AbsensiScreen(
 
             Spacer(modifier = Modifier.height(16.dp))
 
-            // ===== PETA CARD (sesuai desain referensi) =====
+            // ===== PETA CARD =====
             Surface(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(20.dp),
                 color = White,
-                shadowElevation = 2.dp
+                shadowElevation = 3.dp
             ) {
                 Box(
                     modifier = Modifier
@@ -254,7 +253,7 @@ fun AbsensiScreen(
                             Text(
                                 text = "Lihat peta lengkap",
                                 fontSize = 12.sp,
-                                fontWeight = FontWeight.SemiBold,
+                                fontWeight = FontWeight.Bold,
                                 color = PrimaryDarkGreen
                             )
                             Icon(
@@ -274,9 +273,9 @@ fun AbsensiScreen(
             // User Info Card
             Surface(
                 modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(16.dp),
+                shape = RoundedCornerShape(20.dp),
                 color = White,
-                shadowElevation = 1.dp
+                shadowElevation = 2.dp
             ) {
                 Column(
                     modifier = Modifier.padding(16.dp)
@@ -288,14 +287,14 @@ fun AbsensiScreen(
                         color = PrimaryDarkGreen
                     )
                     Spacer(modifier = Modifier.height(12.dp))
-                    HorizontalDivider(color = Color(0xFFF0EFEA))
+                    HorizontalDivider(color = Color(0xFFE2DDD0))
                     Spacer(modifier = Modifier.height(12.dp))
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween
                     ) {
                         Text(text = "Cabang", fontSize = 13.sp, color = TextMuted)
-                        Text(text = "Kyoto-Matcha", fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = PrimaryDarkGreen)
+                        Text(text = "Kyoto-Matcha", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = PrimaryDarkGreen)
                     }
                     Spacer(modifier = Modifier.height(8.dp))
                     Row(
@@ -306,8 +305,8 @@ fun AbsensiScreen(
                         Text(
                             text = "${distance?.toString() ?: "-"} m / ${Outlet.RADIUS_M} m",
                             fontSize = 13.sp,
-                            fontWeight = FontWeight.SemiBold,
-                            color = if (gpsValid) MatchaGreen else Color(0xFFC53030)
+                            fontWeight = FontWeight.Bold,
+                            color = if (gpsValid) PrimaryDarkGreen else Color(0xFFC53030)
                         )
                     }
                 }
@@ -339,7 +338,7 @@ fun AbsensiScreen(
                         text = status,
                         modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
                         fontSize = 12.sp,
-                        fontWeight = FontWeight.Medium,
+                        fontWeight = FontWeight.Bold,
                         color = when (status) {
                             "Selesai", "Tepat waktu" -> Color(0xFF137333)
                             "Terlambat" -> Color(0xFFD97706)
@@ -368,14 +367,14 @@ fun AbsensiScreen(
                     val selected = shift == key
                     Surface(
                         shape = RoundedCornerShape(20.dp),
-                        color = if (selected) MatchaGreen else CardBackground,
+                        color = if (selected) PrimaryDarkGreen else CardBackground,
                         modifier = Modifier.clickable { viewModel.selectShift(key) }
                     ) {
                         Text(
                             text = label,
                             modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
                             fontSize = 13.sp,
-                            fontWeight = FontWeight.Medium,
+                            fontWeight = FontWeight.Bold,
                             color = if (selected) White else PrimaryDarkGreen
                         )
                     }
@@ -396,14 +395,14 @@ fun AbsensiScreen(
                         .height(52.dp),
                     shape = RoundedCornerShape(26.dp),
                     colors = ButtonDefaults.buttonColors(
-                        containerColor = MatchaGreen,
-                        disabledContainerColor = Color(0xFFE2DDD0)
+                        containerColor = PrimaryDarkGreen,
+                        disabledContainerColor = Color(0xFFD6DEC9)
                     )
                 ) {
                     Text(
                         text = if (hasCheckedIn) "Sudah Masuk" else "Absen Masuk",
                         fontSize = 15.sp,
-                        fontWeight = FontWeight.SemiBold,
+                        fontWeight = FontWeight.Bold,
                         color = if (hasCheckedIn) TextMuted else White
                     )
                 }
@@ -416,14 +415,14 @@ fun AbsensiScreen(
                         .height(52.dp),
                     shape = RoundedCornerShape(26.dp),
                     colors = ButtonDefaults.buttonColors(
-                        containerColor = MatchaGreen,
-                        disabledContainerColor = Color(0xFFE2DDD0)
+                        containerColor = PrimaryDarkGreen,
+                        disabledContainerColor = Color(0xFFD6DEC9)
                     )
                 ) {
                     Text(
                         text = if (hasCheckedOut) "Selesai" else "Absen Pulang",
                         fontSize = 15.sp,
-                        fontWeight = FontWeight.SemiBold,
+                        fontWeight = FontWeight.Bold,
                         color = if (hasCheckedOut) TextMuted else White
                     )
                 }
@@ -458,8 +457,8 @@ fun AbsensiScreen(
                 Text(
                     text = "Lihat semua",
                     fontSize = 13.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    color = MatchaGreen,
+                    fontWeight = FontWeight.Bold,
+                    color = PrimaryDarkGreen,
                     modifier = Modifier.clickable { onNavigateToHistory() }
                 )
             }
@@ -468,9 +467,9 @@ fun AbsensiScreen(
 
             Surface(
                 modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(16.dp),
+                shape = RoundedCornerShape(20.dp),
                 color = White,
-                shadowElevation = 1.dp
+                shadowElevation = 2.dp
             ) {
                 Column(
                     modifier = Modifier.padding(16.dp)
@@ -493,7 +492,7 @@ fun AbsensiScreen(
                                 text = "Terlambat",
                                 modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
                                 fontSize = 11.sp,
-                                fontWeight = FontWeight.Medium,
+                                fontWeight = FontWeight.Bold,
                                 color = Color(0xFFD97706)
                             )
                         }
@@ -568,7 +567,7 @@ fun AbsensiScreen(
                             recenterTrigger++
                         },
                         shape = RoundedCornerShape(16.dp),
-                        colors = ButtonDefaults.buttonColors(containerColor = MatchaGreen)
+                        colors = ButtonDefaults.buttonColors(containerColor = PrimaryDarkGreen)
                     ) {
                         Text(text = "Perbarui Lokasi", color = White)
                     }

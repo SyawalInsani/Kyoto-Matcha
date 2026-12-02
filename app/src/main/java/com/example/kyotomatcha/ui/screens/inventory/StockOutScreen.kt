@@ -153,9 +153,9 @@ fun StockOutScreen(
                     enabled = !saving,
                     modifier = Modifier.fillMaxWidth().height(52.dp),
                     shape = RoundedCornerShape(26.dp),
-                    colors = ButtonDefaults.buttonColors(containerColor = MatchaGreen)
+                    colors = ButtonDefaults.buttonColors(containerColor = PrimaryDarkGreen)
                 ) {
-                    Text(text = if (saving) "Menyimpan..." else "Simpan Stok Keluar", fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = White)
+                    Text(text = if (saving) "Menyimpan..." else "Simpan Stok Keluar", fontSize = 16.sp, fontWeight = FontWeight.Bold, color = White)
                 }
                 Spacer(modifier = Modifier.height(30.dp))
             }
